@@ -204,7 +204,7 @@ footer a:hover{color:var(--gold)}
   <a class="brand" href="#topo"><img src="assets/emblema-claro-web.png" alt=""><b>AD GASTRONOMIA</b></a>
   <ul>
    <li><a href="#cardapio">Cardápio</a></li>
-   <li><a href="#kits">Ceias completas</a></li>
+   <li id="navkits"><a href="#kits">Ceias completas</a></li>
    <li><a href="#como">Como funciona</a></li>
    <li><a href="#duvidas">Dúvidas</a></li>
   </ul>
@@ -220,7 +220,7 @@ footer a:hover{color:var(--gold)}
    <p class="lead">Pratos de alta cozinha feitos sob encomenda e entregues prontos para servir. Você recebe a família. A cozinha fica com a gente.</p>
    <div class="ctas">
     <a class="btn gold" href="#cardapio">Montar minha ceia</a>
-    <a class="btn line" href="#kits">Ver ceias completas</a>
+    <a class="btn line" id="btnkits" href="#kits">Ver ceias completas</a>
    </div>
   </div>
   <div class="emblem"><img src="assets/emblema-claro-web.png" alt="Emblema AD Gastronomia: prato com monograma AD e talheres no guardanapo"></div>
@@ -368,19 +368,20 @@ function renderTabs(){
 function qty(id){ const q = cart[id] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
  $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat)}</h3><div class="items">${c.itens.map(i => `
-  <div class="item${cart[i.id]?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">${esc(i.s)}</p></div><div class="price">${brl(i.p)}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
+  <div class="item${cart[i.id]?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">${esc(i.s)}</p></div><div class="price">${i.p ? brl(i.p) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function renderKits(){
  $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${k.star?'<span class="tag">Mais pedida</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${brl(Math.round(k.p/(k.pessoas||parseInt(k.s.match(/\d+/)[0]))))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <button type="button" class="btn ${k.star?'gold':'line'}" data-kit="${k.id}">${cart[k.id]?'Adicionada ✓':'Escolher esta ceia'}</button></div>`).join('');
 }
-function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + all[k].p*q, 0); }
+function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + (all[k].p || 0)*q, 0); }
+function semPreco(){ return Object.keys(cart).some(k => !all[k].p); }
 function renderSummary(){
  const ent = Object.entries(cart);
- $('sumlist').innerHTML = ent.length ? `<ul>${ent.map(([k,q]) => `<li><span>${q}× ${esc(all[k].n)}</span><span>${brl(all[k].p*q)}</span></li>`).join('')}</ul>` : '<p class="empty">Nenhum prato escolhido ainda. Volte ao cardápio e use o botão +.</p>';
+ $('sumlist').innerHTML = ent.length ? `<ul>${ent.map(([k,q]) => `<li><span>${q}× ${esc(all[k].n)}</span><span>${all[k].p ? brl(all[k].p*q) : 'a combinar'}</span></li>`).join('')}</ul>` : '<p class="empty">Nenhum prato escolhido ainda. Volte ao cardápio e use o botão +.</p>';
  const t = total(), n = ent.reduce((s,[,q]) => s+q, 0);
- $('sumtot').textContent = brl(t);
- $('bartot').textContent = brl(t);
+ $('sumtot').textContent = semPreco() ? (t ? brl(t) + ' + a combinar' : 'a combinar') : brl(t);
+ $('bartot').textContent = semPreco() ? (t ? brl(t) + ' +' : 'a combinar') : brl(t);
  $('barn').textContent = n + (n===1?' item':' itens') + ' ·';
  $('bar').classList.toggle('show', n>0);
  try { localStorage.setItem('ad-cart', JSON.stringify(cart)); } catch(e) {}
@@ -397,13 +398,13 @@ $('f').addEventListener('submit', e => {
  const temKit = Object.keys(cart).some(k => k.startsWith('kit'));
  let erro='';
  if(!Object.keys(cart).length) erro='Escolha pelo menos um prato ou uma ceia completa.';
- else if(!temKit && t<MINIMO) erro='O pedido mínimo em pratos avulsos é de '+brl(MINIMO)+'.';
+ else if(!temKit && !semPreco() && t<MINIMO) erro='O pedido mínimo em pratos avulsos é de '+brl(MINIMO)+'.';
  else if(!nome) erro='Informe seu nome.';
  else if(!bairro) erro='Informe o bairro de entrega.';
  $('err').textContent = erro;
  if(erro) return;
- const linhas = Object.entries(cart).map(([k,q]) => `• ${q}× ${all[k].n} — ${brl(all[k].p*q)}`).join('\n');
- const msg = `Olá, AD Gastronomia! Quero encomendar minha ceia de Natal.\n\n${linhas}\n\nTotal dos pratos: ${brl(t)}\nEntrega: ${$('data').value}, ${$('turno').value}\nBairro: ${bairro}\nNome: ${nome}` + ($('obs').value.trim()?`\nObs.: ${$('obs').value.trim()}`:'');
+ const linhas = Object.entries(cart).map(([k,q]) => `• ${q}× ${all[k].n} — ${all[k].p ? brl(all[k].p*q) : 'preço a combinar'}`).join('\n');
+ const msg = `Olá, AD Gastronomia! Quero encomendar minha ceia de Natal.\n\n${linhas}\n\n${semPreco() ? 'Total: a combinar' + (t ? ' (pratos com preço: ' + brl(t) + ')' : '') : 'Total dos pratos: ' + brl(t)}\nEntrega: ${$('data').value}, ${$('turno').value}\nBairro: ${bairro}\nNome: ${nome}` + ($('obs').value.trim()?`\nObs.: ${$('obs').value.trim()}`:'');
  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
 });
 
@@ -418,6 +419,7 @@ $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá
 const dias = Math.max(0, Math.floor((NATAL - new Date())/86400000));
 $('falta').textContent = dias===0 ? 'é hoje' : (dias + (dias===1?' dia':' dias'));
 renderTabs(); all3();
+if (!KITS.length) ['kits', 'navkits', 'btnkits'].forEach(id => { const el = $(id); if (el) el.style.display = 'none'; });
 }
 </script>
 </body>
