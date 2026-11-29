@@ -78,7 +78,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .dates div{padding:20px 18px;border-left:1px solid rgba(201,166,107,.35)}
 .dates div:first-child{border-left:0;padding-left:0}
 .dates b{display:block;font:500 clamp(26px,3vw,36px)/1.1 "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}
-.dates span{font-size:15px;color:#E2CFBB}
+.dates div>span{font-size:15px;color:#E2CFBB}
 
 /* menu card */
 .menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
@@ -215,7 +215,7 @@ footer a:hover{color:var(--gold)}
 <header class="hero band" id="topo">
  <div class="wrap top">
   <div>
-   <p class="kicker">Natal 2026 · por Adriana &amp; Danilo</p>
+   <p class="kicker">Natal <span data-c="ano">2026</span> · por Adriana &amp; Danilo</p>
    <h1>A ceia mais bonita de Belém, servida na sua mesa.</h1>
    <p class="lead">Pratos de alta cozinha feitos sob encomenda e entregues prontos para servir. Você recebe a família. A cozinha fica com a gente.</p>
    <div class="ctas">
@@ -226,8 +226,8 @@ footer a:hover{color:var(--gold)}
   <div class="emblem"><img src="assets/emblema-claro-web.png" alt="Emblema AD Gastronomia: prato com monograma AD e talheres no guardanapo"></div>
  </div>
  <div class="wrap dates">
-  <div><b>até 20/12</b><span>prazo para encomendas, ou antes se a agenda lotar</span></div>
-  <div><b>23 e 24/12</b><span>entregas em Belém, com horário agendado</span></div>
+  <div><b>até <span data-c="prazo">20/12</span></b><span>prazo para encomendas, ou antes se a agenda lotar</span></div>
+  <div><b data-c="entregas">23 e 24/12</b><span>entregas em Belém, com horário agendado</span></div>
   <div><b id="falta">—</b><span>para a noite de Natal</span></div>
  </div>
 </header>
@@ -263,7 +263,7 @@ footer a:hover{color:var(--gold)}
   <div class="steps">
    <div class="step"><b>1</b><h3>Escolha</h3><p>Monte a sua ceia pelo cardápio ou escolha uma ceia completa.</p></div>
    <div class="step"><b>2</b><h3>Reserve</h3><p>Confirmamos tudo pelo WhatsApp. A data fica garantida com 50% de sinal via Pix.</p></div>
-   <div class="step"><b>3</b><h3>Receba</h3><p>Entregamos em 23 ou 24/12, no horário combinado, em embalagens prontas para levar ao forno.</p></div>
+   <div class="step"><b>3</b><h3>Receba</h3><p>Entregamos em <span data-c="entregas_ou">23 ou 24/12</span>, no horário combinado, em embalagens prontas para levar ao forno.</p></div>
    <div class="step"><b>4</b><h3>Celebre</h3><p>Finalize em poucos minutos seguindo o cartão de instruções e sirva à mesa.</p></div>
   </div>
  </div>
@@ -289,10 +289,10 @@ footer a:hover{color:var(--gold)}
  <div class="wrap">
   <div><h2 id="tf">Dúvidas</h2><p class="muted" style="margin-top:12px">Não achou a sua? Fale com a gente pelo WhatsApp.</p></div>
   <div>
-   <details open><summary>Até quando posso encomendar?</summary><p>Até 20 de dezembro ou até preencher a agenda, o que vier primeiro. Recomendamos reservar cedo, principalmente para o dia 24.</p></details>
+   <details open><summary>Até quando posso encomendar?</summary><p>Até <span data-c="prazo_extenso">20 de dezembro</span> ou até preencher a agenda, o que vier primeiro. Recomendamos reservar cedo, principalmente para o dia <span data-c="ultimo_dia_entrega">24</span>.</p></details>
    <details><summary>Quais bairros vocês atendem?</summary><p>Entregamos em Belém e em parte de Ananindeua. A taxa de entrega é informada na confirmação, conforme o bairro.</p></details>
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
-   <details><summary>Existe pedido mínimo?</summary><p>Sim, R$ 350 em pratos avulsos. As ceias completas já atendem ao mínimo.</p></details>
+   <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> em pratos avulsos. As ceias completas já atendem ao mínimo.</p></details>
    <details><summary>Posso adaptar para restrições alimentares?</summary><p>Alguns pratos podem ser feitos sem glúten ou sem lactose. Avise no pedido e confirmamos o que é possível.</p></details>
    <details><summary>Posso cancelar ou mudar a data?</summary><p>Alterações são aceitas até 72 horas antes da entrega, conforme disponibilidade. Depois disso os insumos já estão comprados e o sinal não é devolvido.</p></details>
   </div>
@@ -325,9 +325,9 @@ footer a:hover{color:var(--gold)}
 <footer class="band">
  <div class="wrap">
   <div><img src="assets/logo-claro-web.png" alt="AD Gastronomia"></div>
-  <div><h4>Encomendas</h4><p>WhatsApp <a id="wtxt" href="#encomenda"></a><br>Instagram <a href="https://instagram.com/adgastronomiabelem">@adgastronomiabelem</a><br>Facebook <a href="https://facebook.com/adgastronomiabelem">/adgastronomiabelem</a></p></div>
-  <div><h4>Natal 2026</h4><p>Pedidos até 20/12<br>Entregas 23 e 24/12<br>Belém · PA</p></div>
-  <p class="legal">© 2026 AD Gastronomia · por Adriana &amp; Danilo · Belém</p>
+  <div><h4>Encomendas</h4><p>WhatsApp <a id="wtxt" href="#encomenda"></a><br>Instagram <a id="ig" href="https://instagram.com/adgastronomiabelem">@adgastronomiabelem</a><br>Facebook <a id="fb" href="https://www.facebook.com/profile.php?id=61596863529703">AD Gastronomia</a></p></div>
+  <div><h4>Natal <span data-c="ano">2026</span></h4><p>Pedidos até <span data-c="prazo">20/12</span><br>Entregas <span data-c="entregas">23 e 24/12</span><br>Belém · PA</p></div>
+  <p class="legal">© <span data-c="ano">2026</span> AD Gastronomia · por Adriana &amp; Danilo · Belém</p>
  </div>
 </footer>
 
@@ -337,41 +337,19 @@ footer a:hover{color:var(--gold)}
 </div>
 <a class="wa" id="wa" href="#encomenda" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
+<script src="cardapio.js"></script>
 <script>
 {
-/* ===== CONFIGURAÇÃO: edite aqui ===== */
-const WHATSAPP = '5591900000000'; // número com DDI+DDD, só dígitos
-const WHATS_TXT = '(91) 90000-0000';
-const NATAL = new Date('2026-12-24T20:00:00-03:00');
-const MINIMO = 350;
-const MENU = [
- {cat:'Entradas', itens:[
-  {id:'tabua',n:'Tábua de queijos e frutas secas',d:'Queijos nacionais e importados, castanhas, damasco, uvas e geleia de pimenta da casa.',s:'serve 8 a 10',p:290},
-  {id:'bolinho',n:'Bolinhos de bacalhau',d:'Bacalhau Gadus morhua desfiado à mão. Chegam prontos para fritar ou assar.',s:'40 unidades',p:210},
-  {id:'camarao',n:'Camarão ao alho e ervas',d:'Camarão rosa grande com azeite, alho dourado e salsinha.',s:'serve 8',p:260}]},
- {cat:'Pratos principais', itens:[
-  {id:'peru',n:'Peru assado com farofa de castanha-do-pará',d:'Marinado por 48 horas em vinho branco e ervas, assado lentamente.',s:'5 a 6 kg · serve 10 a 12',p:690},
-  {id:'bacalhau',n:'Bacalhoada à Gomes de Sá',d:'Lombo de Gadus morhua, batatas, cebola confitada, ovos e azeitonas pretas.',s:'serve 8',p:580},
-  {id:'cordeiro',n:'Pernil de cordeiro ao vinho do Porto',d:'Assado por 6 horas, servido com o próprio molho reduzido.',s:'serve 8',p:520},
-  {id:'filhote',n:'Filhote em crosta de castanha',d:'Lombo de filhote com crosta crocante e molho de tucupi com jambu.',s:'serve 8',p:480},
-  {id:'tender',n:'Tender glaceado com abacaxi e cumaru',d:'Tender bolinha laqueado com calda de abacaxi assado e cumaru.',s:'serve 10',p:390}]},
- {cat:'Acompanhamentos', itens:[
-  {id:'arrozpato',n:'Arroz de pato no tucupi',d:'Arroz cremoso com pato desfiado, tucupi e jambu.',s:'serve 8',p:220},
-  {id:'arrozfesta',n:'Arroz de festa com amêndoas',d:'Arroz branco com uvas-passas, amêndoas laminadas e ervas.',s:'serve 10',p:140},
-  {id:'salpicao',n:'Salpicão da casa',d:'Frango desfiado, maçã verde, salsão e batata palha à parte.',s:'serve 10',p:160},
-  {id:'farofa',n:'Farofa de castanhas e bacon',d:'Farinha d’água paraense, castanha-do-pará, bacon e manteiga.',s:'serve 10',p:120},
-  {id:'batatas',n:'Batatas rústicas com alecrim',d:'Assadas na gordura de pato, com flor de sal.',s:'serve 8',p:120}]},
- {cat:'Sobremesas', itens:[
-  {id:'cupuacu',n:'Pavê de cupuaçu e chocolate',d:'Camadas de creme de cupuaçu, ganache meio amargo e biscoito champanhe.',s:'serve 12',p:180},
-  {id:'castanha',n:'Torta de castanha-do-pará',d:'Massa amanteigada, recheio de castanha caramelizada e chantilly.',s:'serve 12',p:190},
-  {id:'pudim',n:'Pudim de leite de fazenda',d:'Clássico, liso e sem furinhos, com calda de caramelo âmbar.',s:'serve 10',p:140}]}
-];
-const KITS = [
- {id:'kit6',n:'Ceia Íntima',s:'para 6 pessoas',p:1290,i:['Bolinhos de bacalhau (24 un.)','Pernil de cordeiro ao vinho do Porto','Arroz de festa e farofa de castanhas','Pavê de cupuaçu']},
- {id:'kit10',n:'Ceia AD',s:'para 10 pessoas',p:1990,star:1,i:['Tábua de queijos e frutas secas','Peru com farofa de castanha-do-pará','Arroz de pato no tucupi e salpicão','Batatas rústicas com alecrim','Torta de castanha-do-pará']},
- {id:'kit16',n:'Grande Ceia',s:'para 16 pessoas',p:3190,i:['Tábua de queijos e camarão ao alho','Peru e bacalhoada à Gomes de Sá','Arroz de pato, arroz de festa e farofa','Salpicão e batatas rústicas','Pavê de cupuaçu e pudim de leite']}
-];
-/* ===================================== */
+/* Dados vêm de cardapio.js, gerado pela planilha do Google (sincronizar.py). */
+const C = window.CARDAPIO || {};
+const CFG = C.config || {};
+const TX = C.textos || {};
+const WHATSAPP = CFG.whatsapp || '5591900000000';
+const WHATS_TXT = TX.whatsapp || '(91) 90000-0000';
+const NATAL = new Date(CFG.ceia || '2026-12-24T20:00:00-03:00');
+const MINIMO = CFG.minimo ?? 350;
+const MENU = C.menu || [];
+const KITS = C.kits || [];
 
 const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -393,7 +371,7 @@ function renderMenu(){
   <div class="item${cart[i.id]?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">${esc(i.s)}</p></div><div class="price">${brl(i.p)}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function renderKits(){
- $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${k.star?'<span class="tag">Mais pedida</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${brl(Math.round(k.p/parseInt(k.s.match(/\d+/)[0])))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${k.star?'<span class="tag">Mais pedida</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${brl(Math.round(k.p/(k.pessoas||parseInt(k.s.match(/\d+/)[0]))))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <button type="button" class="btn ${k.star?'gold':'line'}" data-kit="${k.id}">${cart[k.id]?'Adicionada ✓':'Escolher esta ceia'}</button></div>`).join('');
 }
 function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + all[k].p*q, 0); }
@@ -429,6 +407,11 @@ $('f').addEventListener('submit', e => {
  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
 });
 
+document.querySelectorAll('[data-c]').forEach(el => { const v = TX[el.dataset.c]; if (v) el.textContent = v; });
+if (CFG.opcoes_entrega && CFG.opcoes_entrega.length) $('data').innerHTML = CFG.opcoes_entrega.map(o => `<option>${esc(o)}</option>`).join('');
+if (CFG.turnos && CFG.turnos.length) $('turno').innerHTML = CFG.turnos.map(o => `<option>${esc(o)}</option>`).join('');
+if (CFG.instagram) { $('ig').href = 'https://instagram.com/' + encodeURIComponent(CFG.instagram); $('ig').textContent = '@' + CFG.instagram; }
+if (CFG.facebook && /^https:\/\//.test(CFG.facebook)) $('fb').href = CFG.facebook;
 $('wtxt').textContent = WHATS_TXT;
 $('wtxt').href = 'https://wa.me/' + WHATSAPP;
 $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá, AD Gastronomia! Quero saber mais sobre a ceia de Natal.');
