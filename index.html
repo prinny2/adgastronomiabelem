@@ -150,6 +150,11 @@ details p{margin-top:8px;color:var(--muted);font-size:16px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 form label{display:grid;gap:6px;font-size:14px;color:#E2CFBB}
 form .full{grid-column:1/-1}
+.escolha{border:1px solid rgba(201,166,107,.45);border-radius:2px;padding:10px 14px 12px;display:flex;flex-wrap:wrap;gap:10px 22px;margin:0}
+.escolha legend{font-size:14px;color:#E2CFBB;padding:0 6px}
+.opt{display:flex;align-items:center;gap:9px;font-size:15.5px;color:var(--cream);cursor:pointer;min-height:36px}
+.opt input{width:20px;height:20px;padding:0;accent-color:var(--gold);flex:none}
+.dica{font-size:14px;color:var(--muted);margin-top:6px}
 input,select,textarea{font:400 16px Jost,sans-serif;padding:12px 14px;border:1px solid rgba(201,166,107,.55);background:rgba(255,255,255,.06);color:var(--cream);border-radius:2px;width:100%}
 select option{color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
@@ -263,7 +268,7 @@ footer a:hover{color:var(--gold)}
   <div class="steps">
    <div class="step"><b>1</b><h3>Escolha</h3><p>Monte a sua ceia pelo cardápio ou escolha uma ceia completa.</p></div>
    <div class="step"><b>2</b><h3>Reserve</h3><p>Confirmamos tudo pelo WhatsApp. A data fica garantida com 50% de sinal via Pix.</p></div>
-   <div class="step"><b>3</b><h3>Receba</h3><p>Entregamos em <span data-c="entregas_ou">23 ou 24/12</span>, no horário combinado, em embalagens prontas para levar ao forno.</p></div>
+   <div class="step"><b>3</b><h3>Receba</h3><p>Entregamos em <span data-c="entregas_ou">23 ou 24/12</span> no horário combinado, ou você retira com a gente. Tudo em embalagens prontas para levar ao forno.</p></div>
    <div class="step"><b>4</b><h3>Celebre</h3><p>Finalize em poucos minutos seguindo o cartão de instruções e sirva à mesa.</p></div>
   </div>
  </div>
@@ -292,6 +297,7 @@ footer a:hover{color:var(--gold)}
    <details open><summary>Até quando posso encomendar?</summary><p>Até <span data-c="prazo_extenso">20 de dezembro</span> ou até preencher a agenda, o que vier primeiro. Recomendamos reservar cedo, principalmente para o dia <span data-c="ultimo_dia_entrega">24</span>.</p></details>
    <details><summary>Quais bairros vocês atendem?</summary><p>Entregamos em Belém e em parte de Ananindeua. A taxa de entrega é informada na confirmação, conforme o bairro.</p></details>
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
+   <details><summary>Posso retirar em vez de receber em casa?</summary><p>Pode. No pedido, escolha <b>Retirada</b>: combinamos o local e o horário pelo WhatsApp.</p></details>
    <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> em pratos avulsos. As ceias completas já atendem ao mínimo.</p></details>
    <details><summary>Posso adaptar para restrições alimentares?</summary><p>Alguns pratos podem ser feitos sem glúten ou sem lactose. Avise no pedido e confirmamos o que é possível.</p></details>
    <details><summary>Posso cancelar ou mudar a data?</summary><p>Alterações são aceitas até 72 horas antes da entrega, conforme disponibilidade. Depois disso os insumos já estão comprados e o sinal não é devolvido.</p></details>
@@ -312,9 +318,11 @@ footer a:hover{color:var(--gold)}
   </div>
   <form id="f" novalidate>
    <label class="full">Nome<input id="nome" autocomplete="name" required></label>
-   <label>Data de entrega<select id="data"><option>23/12 (quarta-feira)</option><option>24/12 (quinta-feira)</option></select></label>
+   <fieldset class="full escolha"><legend>Como prefere receber?</legend><label class="opt"><input type="radio" name="modo" value="entrega" checked> Entrega em casa</label><label class="opt"><input type="radio" name="modo" value="retirada"> Retirada</label></fieldset>
+   <label><span id="ldata">Data de entrega</span><select id="data"><option>23/12 (quarta-feira)</option><option>24/12 (quinta-feira)</option></select></label>
    <label>Período<select id="turno"><option>Manhã (9h–12h)</option><option>Tarde (13h–17h)</option></select></label>
-   <label class="full">Bairro<input id="bairro" autocomplete="address-level3" required></label>
+   <label class="full" id="lbairro">Bairro<input id="bairro" autocomplete="address-level3" required></label>
+   <fieldset class="full escolha" id="acomps"><legend>Acompanhamentos (escolha à vontade)</legend><div id="acomplist" style="display:contents"></div></fieldset>
    <label class="full">Observações<textarea id="obs" placeholder="Restrições, número de convidados, ponto de referência"></textarea></label>
    <p class="err full" id="err"></p>
    <button class="btn gold full" id="enviar" type="submit">Enviar pedido pelo WhatsApp</button>
@@ -368,7 +376,7 @@ function renderTabs(){
 }
 function qty(id){ const q = cart[id] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
- $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat)}</h3><div class="items">${c.itens.map(i => `
+ $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Escolha à vontade: quais e quantos quiser. Também dá para marcar no pedido.</p>' : ''}<div class="items">${c.itens.map(i => `
   <div class="item${cart[i.id]?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">${esc(i.s)}</p></div><div class="price">${i.p ? brl(i.p) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function renderKits(){
@@ -387,10 +395,22 @@ function renderSummary(){
  $('bar').classList.toggle('show', n>0);
  try { localStorage.setItem('ad-cart', JSON.stringify(cart)); } catch(e) {}
 }
-function all3(){ renderMenu(); renderKits(); renderSummary(); }
+function renderAcomp(){
+ const g = MENU.find(c => c.cat === 'Acompanhamentos');
+ if (!g) { $('acomps').style.display = 'none'; return; }
+ $('acomplist').innerHTML = g.itens.map(i => `<label class="opt"><input type="checkbox" data-ac="${i.id}" ${cart[i.id] ? 'checked' : ''}> ${esc(i.n)}${cart[i.id] > 1 ? ' (' + cart[i.id] + ')' : ''}</label>`).join('');
+}
+function modo(){ const r = document.querySelector('input[name=modo]:checked'); return r ? r.value : 'entrega'; }
+function all3(){ renderMenu(); renderKits(); renderSummary(); renderAcomp(); }
 
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; filtro = b.textContent; renderTabs(); renderMenu(); });
 $('menu').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(!b) return; const id=b.dataset.id; cart[id] = Math.max(0,(cart[id]||0)+ +b.dataset.d); if(!cart[id]) delete cart[id]; all3(); });
+$('acomplist').addEventListener('change', e => { const id = e.target.dataset.ac; if (!id) return; if (e.target.checked) cart[id] = Math.max(1, cart[id] || 0); else delete cart[id]; all3(); });
+document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => {
+ const ret = modo() === 'retirada';
+ $('lbairro').style.display = ret ? 'none' : '';
+ $('ldata').textContent = ret ? 'Data de retirada' : 'Data de entrega';
+}));
 $('kitlist').addEventListener('click', e => { const b = e.target.closest('button[data-kit]'); if(!b) return; const id=b.dataset.kit; if(cart[id]) delete cart[id]; else cart[id]=1; all3(); });
 
 $('f').addEventListener('submit', e => {
@@ -402,11 +422,11 @@ $('f').addEventListener('submit', e => {
  if(!Object.keys(cart).length) erro='Escolha pelo menos um prato ou uma ceia completa.';
  else if(!temKit && !semPreco() && t<MINIMO) erro='O pedido mínimo em pratos avulsos é de '+brl(MINIMO)+'.';
  else if(!nome) erro='Informe seu nome.';
- else if(!bairro) erro='Informe o bairro de entrega.';
+ else if(modo()==='entrega' && !bairro) erro='Informe o bairro de entrega, ou escolha Retirada.';
  $('err').textContent = erro;
  if(erro) return;
  const linhas = Object.entries(cart).map(([k,q]) => `• ${q}× ${all[k].n} — ${all[k].p ? brl(all[k].p*q) : 'preço a combinar'}`).join('\n');
- const msg = `Olá, AD Gastronomia! Quero encomendar minha ceia de Natal.\n\n${linhas}\n\n${semPreco() ? 'Total: a combinar' + (t ? ' (pratos com preço: ' + brl(t) + ')' : '') : 'Total dos pratos: ' + brl(t)}\nEntrega: ${$('data').value}, ${$('turno').value}\nBairro: ${bairro}\nNome: ${nome}` + ($('obs').value.trim()?`\nObs.: ${$('obs').value.trim()}`:'');
+ const msg = `Olá, AD Gastronomia! Quero encomendar minha ceia de Natal.\n\n${linhas}\n\n${semPreco() ? 'Total: a combinar' + (t ? ' (pratos com preço: ' + brl(t) + ')' : '') : 'Total dos pratos: ' + brl(t)}\n${modo()==='retirada' ? 'Retirada' : 'Entrega'}: ${$('data').value}, ${$('turno').value}\n${modo()==='retirada' ? 'Local de retirada: a combinar' : 'Bairro: ' + bairro}\nNome: ${nome}` + ($('obs').value.trim()?`\nObs.: ${$('obs').value.trim()}`:'');
  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
 });
 
