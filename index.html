@@ -317,7 +317,7 @@ footer a:hover{color:var(--gold)}
    <label class="full">Bairro<input id="bairro" autocomplete="address-level3" required></label>
    <label class="full">Observações<textarea id="obs" placeholder="Restrições, número de convidados, ponto de referência"></textarea></label>
    <p class="err full" id="err"></p>
-   <button class="btn gold full" type="submit">Enviar pedido pelo WhatsApp</button>
+   <button class="btn gold full" id="enviar" type="submit">Enviar pedido pelo WhatsApp</button>
   </form>
  </div>
 </section>
@@ -346,6 +346,7 @@ const CFG = C.config || {};
 const TX = C.textos || {};
 const WHATSAPP = CFG.whatsapp || '5591900000000';
 const WHATS_TXT = TX.whatsapp || '(91) 90000-0000';
+const ZAP_OK = !!WHATSAPP && WHATSAPP !== '5591900000000'; // número de exemplo = encomendas ainda fechadas
 const NATAL = new Date(CFG.ceia || '2026-12-24T20:00:00-03:00');
 const MINIMO = CFG.minimo ?? 350;
 const MENU = C.menu || [];
@@ -394,6 +395,7 @@ $('kitlist').addEventListener('click', e => { const b = e.target.closest('button
 
 $('f').addEventListener('submit', e => {
  e.preventDefault();
+ if (!ZAP_OK) { $('err').textContent = 'As encomendas pelo WhatsApp abrem em breve.'; return; }
  const nome=$('nome').value.trim(), bairro=$('bairro').value.trim(), t=total();
  const temKit = Object.keys(cart).some(k => k.startsWith('kit'));
  let erro='';
@@ -418,6 +420,12 @@ $('wtxt').href = 'https://wa.me/' + WHATSAPP;
 $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá, AD Gastronomia! Quero saber mais sobre a ceia de Natal.');
 const dias = Math.max(0, Math.floor((NATAL - new Date())/86400000));
 $('falta').textContent = dias===0 ? 'é hoje' : (dias + (dias===1?' dia':' dias'));
+if (!ZAP_OK) {
+ $('wa').style.display = 'none';
+ $('wtxt').textContent = 'em breve'; $('wtxt').removeAttribute('href');
+ $('enviar').textContent = 'Encomendas abrem em breve'; $('enviar').disabled = true;
+ $('err').textContent = 'Estamos ativando o WhatsApp de encomendas. Monte sua ceia e volte em breve para enviar.';
+}
 renderTabs(); all3();
 if (!KITS.length) ['kits', 'navkits', 'btnkits'].forEach(id => { const el = $(id); if (el) el.style.display = 'none'; });
 }
