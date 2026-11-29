@@ -95,8 +95,8 @@ window.CARDAPIO = {
      "p": null
     },
     {
-     "id": "arroz-piemontese",
-     "n": "Arroz piemontese",
+     "id": "arroz-piamontese",
+     "n": "Arroz piamontese",
      "d": "Arroz cremoso com queijo.",
      "s": "serve 8 pessoas",
      "p": null
