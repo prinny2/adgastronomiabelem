@@ -40,7 +40,7 @@ window.CARDAPIO = {
    "Tarde (13h–17h)"
   ],
   "minimo": 350,
-  "whatsapp": "5591984292648",
+  "whatsapp": "5591999143019",
   "instagram": "adgastronomiabelem",
   "facebook": "https://www.facebook.com/adgastronomiabelem",
   "ceia": "2026-12-24T20:00:00-03:00"
@@ -60,7 +60,7 @@ window.CARDAPIO = {
   "outras_categorias": "Acompanhamentos no link da bio.",
   "ano": "2026",
   "instagram": "@adgastronomiabelem",
-  "whatsapp": "(91) 98429-2648"
+  "whatsapp": "(91) 99914-3019"
  },
  "menu": [
   {
