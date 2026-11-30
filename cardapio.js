@@ -63,8 +63,8 @@ window.CARDAPIO = {
     },
     {
      "id": "lasanha-com-ragu-e-molho-de-tomate",
-     "n": "Lasanha com ragú e molho de tomate",
-     "d": "Camadas de massa com ragú de carne e molho de tomate, gratinadas.",
+     "n": "Lasanha com ragu e molho de tomate",
+     "d": "Camadas de massa com ragu de carne e molho de tomate, gratinadas.",
      "s": "serve 8 pessoas",
      "p": null
     },

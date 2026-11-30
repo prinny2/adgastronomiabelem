@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>AD Gastronomia · Ceia de Natal</title>
-<meta name="description" content="Ceia de Natal por encomenda em Belém. Pratos de alta cozinha preparados por Adriana &amp; Danilo e entregues prontos para servir em 23 e 24 de dezembro.">
+<meta name="description" content="Ceia de Natal por encomenda em Belém. Pratos de alta cozinha preparados por Adriana &amp; Danilo e entregues prontos para servir, de 1º a 24 de dezembro, no dia que você escolher.">
 <meta property="og:title" content="AD Gastronomia · Ceia de Natal por encomenda em Belém">
 <meta property="og:description" content="Alta cozinha para celebrar à sua mesa. Encomendas abertas até 20 de dezembro, vagas limitadas.">
 <meta property="og:image" content="https://prinny2.github.io/adgastronomiabelem/assets/previa-link.png">
@@ -96,6 +96,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .item h4{font:500 22px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
 .item p{font-size:15px;color:var(--muted);line-height:1.5}
 .item .serve{font-size:14px;color:var(--gold2);margin-top:4px}
+.item .pessoas{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--gold2);margin-top:8px}
+.item .pessoas select{font:500 15px Jost,sans-serif;color:var(--wine);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 30px 5px 12px;min-height:36px;cursor:pointer}
+.item .nopedido{font-size:13.5px;color:var(--wine);margin-top:4px}
 .item .price{font:500 22px "Cormorant Garamond",serif;color:var(--wine);white-space:nowrap;text-align:right}
 .qty{grid-column:2;display:flex;align-items:center;justify-content:flex-end;gap:4px;align-self:end}
 .qty button{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:50%;font:400 20px/1 Jost,sans-serif;color:var(--wine);cursor:pointer}
@@ -232,7 +235,7 @@ footer a:hover{color:var(--gold)}
  </div>
  <div class="wrap dates">
   <div><b>até <span data-c="prazo">20/12</span></b><span>prazo para encomendas, ou antes se a agenda lotar</span></div>
-  <div><b data-c="entregas">23 e 24/12</b><span>entregas em Belém, com horário agendado</span></div>
+  <div><b data-c="entregas">23 e 24/12</b><span>entregas em Belém, no dia que você escolher</span></div>
   <div><b id="falta">—</b><span>para a noite de Natal</span></div>
  </div>
 </header>
@@ -244,7 +247,7 @@ footer a:hover{color:var(--gold)}
     <h2 id="tc">Cardápio de Natal</h2>
     <div class="rule"><i></i></div>
    </div>
-   <p class="muted">Escolha pratos avulsos e as quantidades. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
+   <p class="muted">Escolha os pratos, para quantas pessoas e as quantidades. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
   </div>
   <div class="card">
    <div class="tabs" role="group" aria-label="Filtrar cardápio" id="tabs"></div>
@@ -266,9 +269,9 @@ footer a:hover{color:var(--gold)}
  <div class="wrap">
   <h2 id="th">Como funciona</h2>
   <div class="steps">
-   <div class="step"><b>1</b><h3>Escolha</h3><p>Monte a sua ceia pelo cardápio ou escolha uma ceia completa.</p></div>
+   <div class="step"><b>1</b><h3>Escolha</h3><p>Monte a sua ceia pelo cardápio: pratos, acompanhamentos e para quantas pessoas.</p></div>
    <div class="step"><b>2</b><h3>Reserve</h3><p>Confirmamos tudo pelo WhatsApp. A data fica garantida com 50% de sinal via Pix.</p></div>
-   <div class="step"><b>3</b><h3>Receba</h3><p>Entregamos em <span data-c="entregas_ou">23 ou 24/12</span> no horário combinado, ou você retira com a gente. Tudo em embalagens prontas para levar ao forno.</p></div>
+   <div class="step"><b>3</b><h3>Receba</h3><p>Entregamos no dia que você escolher, <span data-c="entregas_frase">de 1º a 24/12</span>, no horário combinado, ou você retira com a gente. Tudo em embalagens prontas para levar ao forno.</p></div>
    <div class="step"><b>4</b><h3>Celebre</h3><p>Finalize em poucos minutos seguindo o cartão de instruções e sirva à mesa.</p></div>
   </div>
  </div>
@@ -281,7 +284,7 @@ footer a:hover{color:var(--gold)}
    <h2 id="ta">Feito à mão, em pequena quantidade.</h2>
    <p class="lead muted" style="margin-top:14px">A AD Gastronomia é a cozinha de Adriana e Danilo. Cozinhamos poucas ceias por noite, para que cada prato saia do jeito que serviríamos à nossa própria família.</p>
    <div class="promise">
-    <div><h4>Ingredientes escolhidos</h4><p>Bacalhau Gadus morhua, castanha-do-pará, tucupi e frutas da estação.</p></div>
+    <div><h4>Ingredientes escolhidos</h4><p>Bacalhau do Porto (Gadus morhua), camarão, carne de caranguejo e filé selecionados.</p></div>
     <div><h4>Agenda limitada</h4><p>Aceitamos um número fixo de encomendas por data. Quando lota, fecha.</p></div>
     <div><h4>Pronto para servir</h4><p>Tudo pré-preparado, com cartão de finalização prato a prato.</p></div>
     <div><h4>Embalagem de presente</h4><p>Travessas e caixas que podem ir direto para a mesa ou para presentear.</p></div>
@@ -294,11 +297,11 @@ footer a:hover{color:var(--gold)}
  <div class="wrap">
   <div><h2 id="tf">Dúvidas</h2><p class="muted" style="margin-top:12px">Não achou a sua? Fale com a gente pelo WhatsApp.</p></div>
   <div>
-   <details open><summary>Até quando posso encomendar?</summary><p>Até <span data-c="prazo_extenso">20 de dezembro</span> ou até preencher a agenda, o que vier primeiro. Recomendamos reservar cedo, principalmente para o dia <span data-c="ultimo_dia_entrega">24</span>.</p></details>
+   <details open><summary>Até quando posso encomendar?</summary><p>Até <span data-c="prazo_extenso">20 de dezembro</span> ou até preencher a agenda, o que vier primeiro. Para qualquer data, peça com pelo menos <span data-c="antecedencia">3 dias</span> de antecedência. Recomendamos reservar cedo, principalmente para a véspera de Natal.</p></details>
    <details><summary>Quais bairros vocês atendem?</summary><p>Entregamos em Belém e em parte de Ananindeua. A taxa de entrega é informada na confirmação, conforme o bairro.</p></details>
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
    <details><summary>Posso retirar em vez de receber em casa?</summary><p>Pode. No pedido, escolha <b>Retirada</b>: combinamos o local e o horário pelo WhatsApp.</p></details>
-   <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> em pratos avulsos. As ceias completas já atendem ao mínimo.</p></details>
+   <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> por pedido.</p></details>
    <details><summary>Posso adaptar para restrições alimentares?</summary><p>Alguns pratos podem ser feitos sem glúten ou sem lactose. Avise no pedido e confirmamos o que é possível.</p></details>
    <details><summary>Posso cancelar ou mudar a data?</summary><p>Alterações são aceitas até 72 horas antes da entrega, conforme disponibilidade. Depois disso os insumos já estão comprados e o sinal não é devolvido.</p></details>
   </div>
@@ -334,7 +337,7 @@ footer a:hover{color:var(--gold)}
  <div class="wrap">
   <div><img src="assets/logo-claro-web.png" alt="AD Gastronomia"></div>
   <div><h4>Encomendas</h4><p>WhatsApp <a id="wtxt" href="#encomenda"></a><br>Instagram <a id="ig" href="https://instagram.com/adgastronomiabelem">@adgastronomiabelem</a><br>Facebook <a id="fb" href="https://www.facebook.com/profile.php?id=61596863529703">AD Gastronomia</a></p></div>
-  <div><h4>Natal <span data-c="ano">2026</span></h4><p>Pedidos até <span data-c="prazo">20/12</span><br>Entregas <span data-c="entregas">23 e 24/12</span><br>Belém · PA</p></div>
+  <div><h4>Natal <span data-c="ano">2026</span></h4><p>Pedidos até <span data-c="prazo">20/12</span><br>Entregas <span data-c="entregas_frase">de 1º a 24/12</span><br>Belém · PA</p></div>
   <p class="legal">© <span data-c="ano">2026</span> AD Gastronomia · por Adriana &amp; Danilo · Belém</p>
  </div>
 </footer>
@@ -364,48 +367,76 @@ const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const all = {};
 MENU.forEach(c => c.itens.forEach(i => all[i.id] = i));
+/* Porções: cada prato serve N pessoas (campo "serve"); o cliente escolhe para quantas e o preço acompanha. */
+const PORCOES = [4, 6, 8, 10, 12, 15, 20];
+const base = i => parseInt(((i && i.s) || '').match(/\d+/)?.[0]) || 8;
+const preco = (i, n) => !i.p ? 0 : (n === base(i) ? i.p : Math.ceil(i.p * n / base(i) / 10) * 10);
+const chave = (id, n) => id + '|' + n;
+const parte = k => { const [id, n] = k.split('|'); const i = all[id]; return {id, i, n: n ? +n : null, p: i ? (n ? preco(i, +n) : (i.p || 0)) : 0}; };
+let tam = {};
+try { tam = JSON.parse(localStorage.getItem('ad-tam') || '{}') || {}; } catch(e) { tam = {}; }
+const tamDe = id => PORCOES.includes(tam[id]) ? tam[id] : base(all[id]);
 KITS.forEach(k => all[k.id] = {n:'Ceia completa ' + k.n + ' (' + k.s + ')', p:k.p});
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('ad-cart') || '{}') || {}; } catch(e) { cart = {}; }
-for (const k in cart) if (!all[k] || !(cart[k] > 0)) delete cart[k];
+for (const k in Object.assign({}, cart)) {
+ if (!k.includes('|') && all[k] && !k.startsWith('kit')) { cart[chave(k, base(all[k]))] = cart[k]; delete cart[k]; continue; }
+ if (!parte(k).i || !(cart[k] > 0)) delete cart[k];
+}
 
 const $ = id => document.getElementById(id);
 let filtro = 'Tudo';
 function renderTabs(){
  $('tabs').innerHTML = ['Tudo', ...MENU.map(c => c.cat)].map(t => `<button type="button" aria-pressed="${t===filtro}">${esc(t)}</button>`).join('');
 }
-function qty(id){ const q = cart[id] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
+function qty(id){ const q = cart[chave(id, tamDe(id))] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
  $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Escolha à vontade: quais e quantos quiser. Também dá para marcar no pedido.</p>' : ''}<div class="items">${c.itens.map(i => `
-  <div class="item${cart[i.id]?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">${esc(i.s)}</p></div><div class="price">${i.p ? brl(i.p) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
+  <div class="item${noPedido(i.id).length?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><label class="pessoas">Para <select data-tam="${i.id}" aria-label="Número de pessoas">${PORCOES.map(n => `<option value="${n}"${n===tamDe(i.id)?' selected':''}>${n}</option>`).join('')}</select> pessoas</label>${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${noPedido(i.id).map(([n,q]) => q + '× para ' + n).join(', ')}</p>` : ''}</div><div class="price">${i.p ? brl(preco(i, tamDe(i.id))) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
+}
+function noPedido(id){ return Object.entries(cart).filter(([k]) => k.startsWith(id + '|')).map(([k,q]) => [+k.split('|')[1], q]).sort((a,b) => a[0]-b[0]);
 }
 function renderKits(){
  $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${k.star?'<span class="tag">Mais pedida</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${brl(Math.round(k.p/(k.pessoas||parseInt(k.s.match(/\d+/)[0]))))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <button type="button" class="btn ${k.star?'gold':'line'}" data-kit="${k.id}">${cart[k.id]?'Adicionada ✓':'Escolher esta ceia'}</button></div>`).join('');
 }
-function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + (all[k].p || 0)*q, 0); }
-function semPreco(){ return Object.keys(cart).some(k => !all[k].p); }
+function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + parte(k).p*q, 0); }
+function semPreco(){ return Object.keys(cart).some(k => !parte(k).i.p); }
+function nomeLinha(k){ const x = parte(k); return x.i.n + (x.n ? ' (para ' + x.n + ' pessoas)' : ''); }
 function renderSummary(){
  const ent = Object.entries(cart);
- $('sumlist').innerHTML = ent.length ? `<ul>${ent.map(([k,q]) => `<li><span>${q}× ${esc(all[k].n)}</span><span>${all[k].p ? brl(all[k].p*q) : 'a combinar'}</span></li>`).join('')}</ul>` : '<p class="empty">Nenhum prato escolhido ainda. Volte ao cardápio e use o botão +.</p>';
+ $('sumlist').innerHTML = ent.length ? `<ul>${ent.map(([k,q]) => `<li><span>${q}× ${esc(nomeLinha(k))}</span><span>${parte(k).p ? brl(parte(k).p*q) : 'a combinar'}</span></li>`).join('')}</ul>` : '<p class="empty">Nenhum prato escolhido ainda. Volte ao cardápio e use o botão +.</p>';
  const t = total(), n = ent.reduce((s,[,q]) => s+q, 0);
  $('sumtot').textContent = semPreco() ? (t ? brl(t) + ' + a combinar' : 'a combinar') : brl(t);
  $('bartot').textContent = semPreco() ? (t ? brl(t) + ' +' : 'a combinar') : brl(t);
  $('barn').textContent = n + (n===1?' item':' itens') + ' ·';
  $('bar').classList.toggle('show', n>0);
- try { localStorage.setItem('ad-cart', JSON.stringify(cart)); } catch(e) {}
+ try { localStorage.setItem('ad-cart', JSON.stringify(cart)); localStorage.setItem('ad-tam', JSON.stringify(tam)); } catch(e) {}
 }
 function renderAcomp(){
  const g = MENU.find(c => c.cat === 'Acompanhamentos');
  if (!g) { $('acomps').style.display = 'none'; return; }
- $('acomplist').innerHTML = g.itens.map(i => `<label class="opt"><input type="checkbox" data-ac="${i.id}" ${cart[i.id] ? 'checked' : ''}> ${esc(i.n)}${cart[i.id] > 1 ? ' (' + cart[i.id] + ')' : ''}</label>`).join('');
+ $('acomplist').innerHTML = g.itens.map(i => { const np = noPedido(i.id); return `<label class="opt"><input type="checkbox" data-ac="${i.id}" ${np.length ? 'checked' : ''}> ${esc(i.n)}${np.length ? ' (' + np.map(([n,q]) => (q > 1 ? q + '× ' : '') + n + ' pessoas').join(', ') + ')' : ''}</label>`; }).join('');
+}
+/* Entregas em período: qualquer dia entre a primeira e a última data, com antecedência mínima. */
+function opcoesData(){
+ const DS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+ if (CFG.intervalo && CFG.entregas && CFG.entregas.length === 2) {
+  const [a, b] = CFG.entregas.map(x => new Date(x + 'T12:00:00-03:00'));
+  const min = new Date(); min.setHours(12, 0, 0, 0); min.setDate(min.getDate() + (CFG.antecedencia ?? 3));
+  const ops = [];
+  for (const d = new Date(Math.max(a, min)); d <= b; d.setDate(d.getDate() + 1)) ops.push(String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + ' (' + DS[d.getDay()] + ')');
+  if (ops.length) return ops;
+ }
+ return CFG.opcoes_entrega || [];
 }
 function modo(){ const r = document.querySelector('input[name=modo]:checked'); return r ? r.value : 'entrega'; }
 function all3(){ renderMenu(); renderKits(); renderSummary(); renderAcomp(); }
 
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; filtro = b.textContent; renderTabs(); renderMenu(); });
-$('menu').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(!b) return; const id=b.dataset.id; cart[id] = Math.max(0,(cart[id]||0)+ +b.dataset.d); if(!cart[id]) delete cart[id]; all3(); });
-$('acomplist').addEventListener('change', e => { const id = e.target.dataset.ac; if (!id) return; if (e.target.checked) cart[id] = Math.max(1, cart[id] || 0); else delete cart[id]; all3(); });
+$('menu').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(!b) return; const k = chave(b.dataset.id, tamDe(b.dataset.id)); cart[k] = Math.max(0,(cart[k]||0)+ +b.dataset.d); if(!cart[k]) delete cart[k]; all3(); });
+$('menu').addEventListener('change', e => { const sel = e.target.closest('select[data-tam]'); if(!sel) return; tam[sel.dataset.tam] = +sel.value; all3(); const novo = document.querySelector(`select[data-tam="${sel.dataset.tam}"]`); if (novo) novo.focus(); });
+$('acomplist').addEventListener('change', e => { const id = e.target.dataset.ac; if (!id) return; if (e.target.checked) { const k = chave(id, tamDe(id)); cart[k] = Math.max(1, cart[k] || 0); } else Object.keys(cart).filter(k => k.startsWith(id + '|')).forEach(k => delete cart[k]); all3(); });
 document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => {
  const ret = modo() === 'retirada';
  $('lbairro').style.display = ret ? 'none' : '';
@@ -425,13 +456,13 @@ $('f').addEventListener('submit', e => {
  else if(modo()==='entrega' && !bairro) erro='Informe o bairro de entrega, ou escolha Retirada.';
  $('err').textContent = erro;
  if(erro) return;
- const linhas = Object.entries(cart).map(([k,q]) => `• ${q}× ${all[k].n} — ${all[k].p ? brl(all[k].p*q) : 'preço a combinar'}`).join('\n');
+ const linhas = Object.entries(cart).map(([k,q]) => `• ${q}× ${nomeLinha(k)} — ${parte(k).p ? brl(parte(k).p*q) : 'preço a combinar'}`).join('\n');
  const msg = `Olá, AD Gastronomia! Quero encomendar minha ceia de Natal.\n\n${linhas}\n\n${semPreco() ? 'Total: a combinar' + (t ? ' (pratos com preço: ' + brl(t) + ')' : '') : 'Total dos pratos: ' + brl(t)}\n${modo()==='retirada' ? 'Retirada' : 'Entrega'}: ${$('data').value}, ${$('turno').value}\n${modo()==='retirada' ? 'Local de retirada: a combinar' : 'Bairro: ' + bairro}\nNome: ${nome}` + ($('obs').value.trim()?`\nObs.: ${$('obs').value.trim()}`:'');
  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
 });
 
 document.querySelectorAll('[data-c]').forEach(el => { const v = TX[el.dataset.c]; if (v) el.textContent = v; });
-if (CFG.opcoes_entrega && CFG.opcoes_entrega.length) $('data').innerHTML = CFG.opcoes_entrega.map(o => `<option>${esc(o)}</option>`).join('');
+{ const ops = opcoesData(); if (ops.length) $('data').innerHTML = ops.map(o => `<option>${esc(o)}</option>`).join(''); }
 if (CFG.turnos && CFG.turnos.length) $('turno').innerHTML = CFG.turnos.map(o => `<option>${esc(o)}</option>`).join('');
 if (CFG.instagram) { $('ig').href = 'https://instagram.com/' + encodeURIComponent(CFG.instagram); $('ig').textContent = '@' + CFG.instagram; }
 if (CFG.facebook && /^https:\/\//.test(CFG.facebook)) $('fb').href = CFG.facebook;
