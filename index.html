@@ -122,6 +122,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .kit-foto img{width:100%;height:100%;object-fit:cover;display:block}
 .ilu{position:absolute;right:0;bottom:0;font:400 11px/1.2 Jost,sans-serif;letter-spacing:.04em;color:#F4ECE0;background:rgba(30,5,10,.62);padding:4px 10px}
 .fotonota{font-size:13px;opacity:.8;margin-top:14px}
+/* botão "Pedir no WhatsApp" em cada prato principal e em cada ceia */
+.zapbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 16px;border-radius:999px;background:#128C4B;color:#fff;font:500 14.5px/1 Jost,sans-serif;text-decoration:none;min-height:38px;white-space:nowrap}
+.zapbtn:hover{background:#0F7A41}
+.zapbtn svg{width:17px;height:17px;fill:#fff;flex:none}
+.kit .zapbtn{justify-content:center;margin-top:0;min-height:46px;font-size:15px}
 
 /* kits */
 .kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
@@ -415,6 +420,13 @@ const ESCOLHAS = [
 const FOTOS = new Set(['bacalhau-a-gomes-de-sa','camarao-cremoso','lasanha-a-bolonhesa','lasanha-branca','file-ao-molho-madeira','arroz-a-grega','arroz-a-piamontese','arroz-branco']);
 const FOTO_KIT = {'kit-ceia-classica': 'file-ao-molho-madeira', 'kit-ceia-paraense': 'camarao-cremoso', 'kit-grande-ceia-ad': 'grande-ceia'};
 const fotoHTML = (arq, alt, mini) => `<figure class="${mini ? 'foto-prato' : 'kit-foto'}"><img src="assets/pratos/${arq}${mini ? '-p' : ''}.webp" alt="${esc(alt)} (imagem ilustrativa)" loading="lazy" decoding="async" width="${mini ? 360 : 1080}" height="${mini ? 360 : 675}" onerror="this.parentNode.hidden=true"><figcaption${mini ? '' : ' class="ilu"'} aria-hidden="true">imagem ilustrativa</figcaption></figure>`;
+/* "Pedir no WhatsApp": abre a conversa já com o prato, as pessoas, as escolhas e o preço. O pedido completo (vários pratos, data, bairro) continua no formulário. */
+const ZAP_ICON = (document.querySelector('#wa svg') || {outerHTML: ''}).outerHTML;
+const zapLink = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
+const zapBtn = (txt, rotulo) => `<a class="zapbtn" href="${zapLink(txt)}" target="_blank" rel="noopener">${ZAP_ICON}${esc(rotulo)}</a>`;
+const zapPrato = i => { const n = tamDe(i.id), e = resumoEscolhas(i.id);
+  return zapBtn('Olá, AD Gastronomia! Vi no cardápio e quero encomendar: ' + i.n + ' para ' + n + ' pessoas' + (e ? ' (' + e + ')' : '') + (i.p ? ', ' + brl(preco(i, n)) : '') + '. Para qual data tem vaga?', 'Pedir no WhatsApp'); };
+const zapCeia = k => zapBtn('Olá, AD Gastronomia! Quero a ' + k.n + ' (' + k.s + '), ' + brl(k.p) + '. Para qual data tem vaga?', 'Pedir no WhatsApp');
 const camposDe = id => (ESCOLHAS.find(e => e.re.test(id)) || {campos: []}).campos;
 let escolha = {};
 try { escolha = JSON.parse(localStorage.getItem('ad-esc') || '{}') || {}; } catch(e) { escolha = {}; }
@@ -445,13 +457,13 @@ function renderTabs(){
 function qty(id){ const q = cart[chave(id, tamDe(id))] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
  $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat === 'Acompanhamentos' ? 'Acompanhamentos extras' : c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Os pratos principais já vêm com o acompanhamento indicado em cada um. Estas são travessas extras, cobradas à parte, para completar a mesa.</p>' : ''}<div class="items">${c.itens.map(i => `
-  <div class="item${FOTOS.has(i.id)?' comfoto':''}${noPedido(i.id).length?' on':''}">${FOTOS.has(i.id) ? fotoHTML(i.id, i.n, true) : ''}<div><h4>${esc(i.n)}</h4><p>${esc(descr(i))}</p>${incluso(i) ? `<p class="inclui"><b>Já vem com</b> ${esc(incluso(i))} <span>(sem custo extra)</span></p>` : ''}<div class="escolhas"><label class="pessoas">Para <select data-tam="${i.id}" aria-label="Para quantas pessoas">${PORCOES.map(n => `<option value="${n}"${n===tamDe(i.id)?' selected':''}>${n}</option>`).join('')}</select> pessoas</label>${camposDe(i.id).map(c => `<label class="pessoas">${esc(c.nome)} <select data-esc="${i.id}" data-k="${c.k}">${c.ops.map(o => `<option${o===valor(i.id, c)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${noPedido(i.id).map(([n, q]) => q + '× para ' + n).join(', ')}</p>` : ''}</div><div class="price">${i.p ? brl(preco(i, tamDe(i.id))) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
+  <div class="item${FOTOS.has(i.id)?' comfoto':''}${noPedido(i.id).length?' on':''}">${FOTOS.has(i.id) ? fotoHTML(i.id, i.n, true) : ''}<div><h4>${esc(i.n)}</h4><p>${esc(descr(i))}</p>${incluso(i) ? `<p class="inclui"><b>Já vem com</b> ${esc(incluso(i))} <span>(sem custo extra)</span></p>` : ''}<div class="escolhas"><label class="pessoas">Para <select data-tam="${i.id}" aria-label="Para quantas pessoas">${PORCOES.map(n => `<option value="${n}"${n===tamDe(i.id)?' selected':''}>${n}</option>`).join('')}</select> pessoas</label>${camposDe(i.id).map(c => `<label class="pessoas">${esc(c.nome)} <select data-esc="${i.id}" data-k="${c.k}">${c.ops.map(o => `<option${o===valor(i.id, c)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>${c.cat === 'Pratos principais' ? zapPrato(i) : ''}${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${noPedido(i.id).map(([n, q]) => q + '× para ' + n).join(', ')}</p>` : ''}</div><div class="price">${i.p ? brl(preco(i, tamDe(i.id))) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function noPedido(id){ return Object.entries(cart).filter(([k]) => k.startsWith(id + '|')).map(([k,q]) => [+k.split('|')[1], q]).sort((a,b) => a[0]-b[0]);
 }
 function renderKits(){
  $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${FOTO_KIT[k.id] ? fotoHTML(FOTO_KIT[k.id], k.n, false) : ''}${k.star?'<span class="tag">Sugestão da casa</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${esc(k.pp || brl(Math.round(k.p / (k.pessoas || 8))))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- <button type="button" class="btn ${k.star?'gold':'line'}" data-kit="${k.id}">${cart[k.id]?'Adicionada ✓':'Escolher esta ceia'}</button></div>`).join('');
+ <button type="button" class="btn ${k.star?'gold':'line'}" data-kit="${k.id}">${cart[k.id]?'Adicionada ✓':'Escolher esta ceia'}</button>${zapCeia(k)}</div>`).join('');
 }
 function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + parte(k).p*q, 0); }
 function semPreco(){ return Object.keys(cart).some(k => !parte(k).i.p); }
