@@ -271,7 +271,7 @@ footer a:hover{color:var(--gold)}
     <h2 id="tc">Cardápio de Natal</h2>
     <div class="rule"><i></i></div>
    </div>
-   <p class="muted">Escolha os pratos, para quantas pessoas e o que preferir em cada um: arroz, ponto da carne, farofa com ou sem bacon. Os acompanhamentos não são cobrados: você escolhe quais quer. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
+   <p class="muted">Escolha os pratos, para quantas pessoas e o que preferir em cada um: arroz, ponto da carne, farofa com ou sem bacon. Cada prato já vem completo, com o acompanhamento indicado nele. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
   </div>
   <div class="card">
    <div class="tabs" role="group" aria-label="Filtrar cardápio" id="tabs"></div>
@@ -327,7 +327,7 @@ footer a:hover{color:var(--gold)}
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
    <details><summary>Posso retirar em vez de receber em casa?</summary><p>Pode. No pedido, escolha <b>Retirada</b>: combinamos o local e o horário pelo WhatsApp.</p></details>
    <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> por pedido.</p></details>
-   <details><summary>Os pratos já vêm com acompanhamento?</summary><p>Os que vêm mostram no cardápio, na linha <b>Já vem com</b>: arroz, farofa ou massa, conforme o prato, sem custo extra. E os da seção <b>Acompanhamentos sem custo</b> você escolhe à vontade, sem pagar a mais.</p></details>
+   <details><summary>Os pratos já vêm com acompanhamento?</summary><p>Sim, cada prato já vem completo. O acompanhamento aparece no cardápio, na linha <b>Já vem com</b>: farofa no caranguejo, penne no camarão, arroz à grega ou branco no filé e na lasanha à bolonhesa, sem custo extra. A lasanha branca e o bacalhau à Gomes de Sá já são pratos completos.</p></details>
    <details><summary>Quantas pessoas cada prato serve?</summary><p>Você escolhe no cardápio, de 8 a 40 pessoas. O preço do cardápio vale para 8 a 10 pessoas (uma travessa); acima disso, ele acompanha o número de pessoas: para 20, o dobro.</p></details>
    <details><summary>Posso adaptar para restrições alimentares?</summary><p>Alguns pratos podem ser feitos sem glúten ou sem lactose. Avise no pedido e confirmamos o que é possível.</p></details>
    <details><summary>Posso cancelar ou mudar a data?</summary><p>Alterações são aceitas até 72 horas antes da entrega, conforme disponibilidade. Depois disso os insumos já estão comprados e o sinal não é devolvido.</p></details>
@@ -352,7 +352,7 @@ footer a:hover{color:var(--gold)}
    <label><span id="ldata">Data de entrega</span><select id="data"><option>23/12 (quarta-feira)</option><option>24/12 (quinta-feira)</option></select></label>
    <label>Período<select id="turno"><option>Manhã (9h–12h)</option><option>Tarde (13h–17h)</option></select></label>
    <label class="full" id="lbairro">Bairro<input id="bairro" autocomplete="address-level3" required></label>
-   <fieldset class="full escolha" id="acomps"><legend>Acompanhamentos sem custo (escolha quais quer)</legend><div id="acomplist" style="display:contents"></div></fieldset>
+   <fieldset class="full escolha" id="acomps"><legend>Acompanhamentos</legend><div id="acomplist" style="display:contents"></div></fieldset>
    <label class="full">Observações<textarea id="obs" placeholder="Restrições, ponto de referência ou outro pedido"></textarea></label>
    <p class="err full" id="err"></p>
    <button class="btn gold full" id="enviar" type="submit">Enviar pedido pelo WhatsApp</button>
@@ -388,21 +388,21 @@ const WHATS_TXT = TX.whatsapp || '(91) 90000-0000';
 const ZAP_OK = !!WHATSAPP && WHATSAPP !== '5591900000000'; // número de exemplo = encomendas ainda fechadas
 const NATAL = new Date(CFG.ceia || '2026-12-24T20:00:00-03:00');
 const MINIMO = CFG.minimo ?? 350;
-const MENU = C.menu || [];
+/* Acompanhamentos não são vendidos à parte: cada prato já vem com o seu, na linha "Já vem com" (decisão do Vinícius, 01/12).
+   A categoria continua em cardapio.js para as contas e as ceias; o site não a mostra. */
+const MENU = (C.menu || []).filter(c => c.cat !== 'Acompanhamentos');
 const KITS = C.kits || [];
 
 const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const all = {};
 MENU.forEach(c => c.itens.forEach(i => all[i.id] = i));
-/* Acompanhamentos sem custo: o cliente escolhe quais quer (pedido do Vinícius, 01/12). O preço continua em cardapio.js para as contas. */
-MENU.forEach(c => { if (c.cat === 'Acompanhamentos') c.itens.forEach(i => i.gratis = true); });
 /* Para quantas pessoas: 14 opções. Uma travessa serve 8 a 10 (campo "s"), então 8 e 10 custam o preço do cardápio;
    acima de 10, o preço acompanha as pessoas, arredondado para cima em R$ 10 (20 pessoas = 2 travessas = o dobro). */
 const PORCOES = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 35, 40];
 const base = i => parseInt(((i && i.s) || '').match(/\d+/)?.[0]) || 8;
 const ate = i => parseInt(((i && i.s) || '').match(/\d+/g)?.[1]) || 10;
-const preco = (i, n) => !(i && i.p) || i.gratis ? 0 : (n <= ate(i) ? i.p : Math.ceil(i.p * n / ate(i) / 10) * 10);
+const preco = (i, n) => !(i && i.p) ? 0 : (n <= ate(i) ? i.p : Math.ceil(i.p * n / ate(i) / 10) * 10);
 const chave = (id, n) => id + '|' + n;
 const parte = k => { const [id, n] = k.split('|'); const i = all[id]; return {id, i, n: n ? +n : null, p: i ? (n ? preco(i, +n) : (i.p || 0)) : 0}; };
 let tam = {};
@@ -454,11 +454,12 @@ try { cart = JSON.parse(localStorage.getItem('ad-cart') || '{}') || {}; } catch(
 const $ = id => document.getElementById(id);
 let filtro = 'Tudo';
 function renderTabs(){
+ $('tabs').hidden = MENU.length < 2;
  $('tabs').innerHTML = ['Tudo', ...MENU.map(c => c.cat)].map(t => `<button type="button" aria-pressed="${t===filtro}">${esc(t)}</button>`).join('');
 }
 function qty(id){ const q = cart[chave(id, tamDe(id))] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
- $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat === 'Acompanhamentos' ? 'Acompanhamentos sem custo' : c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Sem custo: escolha quais acompanhamentos você quer para completar a mesa.</p>' : ''}<div class="items">${c.itens.map(i => `
+ $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat)}</h3><div class="items">${c.itens.map(i => `
   <div class="item${FOTOS.has(i.id)?' comfoto':''}${noPedido(i.id).length?' on':''}">${FOTOS.has(i.id) ? fotoHTML(i.id, i.n, true) : ''}<div><h4>${esc(i.n)}</h4><p>${esc(descr(i))}</p>${incluso(i) ? `<p class="inclui"><b>Já vem com</b> ${esc(incluso(i))} <span>(sem custo extra)</span></p>` : ''}<div class="escolhas"><label class="pessoas">Para <select data-tam="${i.id}" aria-label="Para quantas pessoas">${PORCOES.map(n => `<option value="${n}"${n===tamDe(i.id)?' selected':''}>${n}</option>`).join('')}</select> pessoas</label>${camposDe(i.id).map(c => `<label class="pessoas">${esc(c.nome)} <select data-esc="${i.id}" data-k="${c.k}">${c.ops.map(o => `<option${o===valor(i.id, c)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>${c.cat === 'Pratos principais' ? zapPrato(i) : ''}${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${noPedido(i.id).map(([n, q]) => q + '× para ' + n).join(', ')}</p>` : ''}</div><div class="price">${i.gratis ? 'Sem custo' : i.p ? brl(preco(i, tamDe(i.id))) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function noPedido(id){ return Object.entries(cart).filter(([k]) => k.startsWith(id + '|')).map(([k,q]) => [+k.split('|')[1], q]).sort((a,b) => a[0]-b[0]);
@@ -472,7 +473,7 @@ function semPreco(){ return Object.keys(cart).some(k => !parte(k).i.p); }
 function nomeLinha(k){ const x = parte(k); const e = x.n ? resumoEscolhas(x.id) : ''; return x.i.n + (x.n ? ' para ' + x.n + ' pessoas' : '') + (e ? ' · ' + e : ''); }
 function renderSummary(){
  const ent = Object.entries(cart);
- $('sumlist').innerHTML = ent.length ? `<ul>${ent.map(([k,q]) => `<li><span>${q}× ${esc(nomeLinha(k))}</span><span>${parte(k).i.gratis ? 'sem custo' : parte(k).p ? brl(parte(k).p*q) : 'a combinar'}</span></li>`).join('')}</ul>` : '<p class="empty">Nenhum prato escolhido ainda. Volte ao cardápio e use o botão +.</p>';
+ $('sumlist').innerHTML = ent.length ? `<ul>${ent.map(([k,q]) => `<li><span>${q}× ${esc(nomeLinha(k))}</span><span>${parte(k).p ? brl(parte(k).p*q) : 'a combinar'}</span></li>`).join('')}</ul>` : '<p class="empty">Nenhum prato escolhido ainda. Volte ao cardápio e use o botão +.</p>';
  const t = total(), n = ent.reduce((s,[,q]) => s+q, 0);
  $('sumtot').textContent = semPreco() ? (t ? brl(t) + ' + a combinar' : 'a combinar') : brl(t);
  $('bartot').textContent = semPreco() ? (t ? brl(t) + ' +' : 'a combinar') : brl(t);
@@ -543,7 +544,7 @@ $('f').addEventListener('submit', e => {
  else if(modo()==='entrega' && !bairro) erro='Informe o bairro de entrega, ou escolha Retirada.';
  $('err').textContent = erro;
  if(erro) return;
- const linhas = Object.entries(cart).map(([k,q]) => `• ${q}× ${nomeLinha(k)} — ${parte(k).i.gratis ? 'sem custo' : parte(k).p ? brl(parte(k).p*q) : 'preço a combinar'}`).join('\n');
+ const linhas = Object.entries(cart).map(([k,q]) => `• ${q}× ${nomeLinha(k)} — ${parte(k).p ? brl(parte(k).p*q) : 'preço a combinar'}`).join('\n');
  const msg = `Olá, AD Gastronomia! Quero encomendar minha ceia de Natal.\n\n${linhas}\n\n${semPreco() ? 'Total: a combinar' + (t ? ' (pratos com preço: ' + brl(t) + ')' : '') : 'Total dos pratos: ' + brl(t)}\n${modo()==='retirada' ? 'Retirada' : 'Entrega'}: ${$('data').value}, ${$('turno').value}\n${modo()==='retirada' ? 'Local de retirada: a combinar' : 'Bairro: ' + bairro}\nNome: ${nome}` + ($('obs').value.trim()?`\nObs.: ${$('obs').value.trim()}`:'');
  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
 });
