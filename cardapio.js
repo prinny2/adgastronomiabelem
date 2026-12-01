@@ -128,8 +128,8 @@ window.CARDAPIO = {
      "p": 90
     },
     {
-     "id": "arroz-a-piemontesa",
-     "n": "Arroz à piemontesa",
+     "id": "arroz-a-piamontese",
+     "n": "Arroz à piamontese",
      "d": "Arroz cremoso com creme de leite, champignon, parmesão, requeijão e bacon.",
      "s": "serve 8 a 10 pessoas",
      "p": 220
@@ -185,7 +185,7 @@ window.CARDAPIO = {
    "i": [
     "Camarão cremoso com penne",
     "Filé ao molho madeira com arroz",
-    "Arroz à piemontesa",
+    "Arroz à piamontese",
     "Farofa"
    ]
   }
