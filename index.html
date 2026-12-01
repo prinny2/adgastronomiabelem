@@ -9,7 +9,7 @@
 <meta name="description" content="Ceia de Natal por encomenda em Belém. Pratos de alta cozinha feitos à mão e entregues prontos para servir, de 1º a 24 de dezembro, no dia que você escolher.">
 <meta property="og:title" content="AD Gastronomia · Ceia de Natal por encomenda em Belém">
 <meta property="og:description" content="Alta cozinha para celebrar à sua mesa. Encomendas abertas até 20 de dezembro, vagas limitadas.">
-<meta property="og:image" content="https://adgastronomia.com.br/assets/previa-link.png">
+<meta property="og:image" content="https://adgastronomia.com.br/assets/previa-cardapio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -111,6 +111,17 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .qty output{width:28px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
 .item.on{background:linear-gradient(90deg,rgba(201,166,107,.12),transparent)}
 .note{font-size:14px;color:var(--muted);margin-top:22px}
+/* fotos dos pratos: ilustrativas (IA), sempre com o selo */
+.item.comfoto{grid-template-columns:116px minmax(0,1fr)}
+.item.comfoto .price{grid-column:2;grid-row:2;align-self:center;text-align:left;white-space:normal;max-width:calc(100% - 124px);line-height:1.1}
+.item.comfoto .qty{grid-column:2;grid-row:2}
+.foto-prato{grid-row:span 2;width:116px;margin:0;align-self:start}
+.foto-prato img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;background:#EADBC8}
+.foto-prato figcaption{font:400 10.5px/1.25 Jost,sans-serif;letter-spacing:.03em;color:var(--muted);text-align:center;margin-top:4px}
+.kit-foto{position:relative;margin:-30px -26px 6px;aspect-ratio:16/10;overflow:hidden;background:#3A0A13}
+.kit-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.ilu{position:absolute;right:0;bottom:0;font:400 11px/1.2 Jost,sans-serif;letter-spacing:.04em;color:#F4ECE0;background:rgba(30,5,10,.62);padding:4px 10px}
+.fotonota{font-size:13px;opacity:.8;margin-top:14px}
 
 /* kits */
 .kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
@@ -206,6 +217,9 @@ footer a:hover{color:var(--gold)}
  .brand b{font-size:17px;letter-spacing:.1em}
  nav .btn{display:none}
  .bar .lbl{display:none}
+ .item.comfoto{grid-template-columns:84px minmax(0,1fr);gap:6px 12px}
+ .foto-prato{width:84px}
+ .foto-prato figcaption{font-size:9.5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar,.btn{transition:none}}
 </style>
@@ -257,7 +271,7 @@ footer a:hover{color:var(--gold)}
   <div class="card">
    <div class="tabs" role="group" aria-label="Filtrar cardápio" id="tabs"></div>
    <div id="menu"></div>
-   <p class="note">O preço do cardápio vale para 8 a 10 pessoas, uma travessa; para mais gente, ele acompanha o número de pessoas (para 20, o dobro). Cada prato chega com instruções de finalização: em geral, 20 a 40 minutos de forno.</p>
+   <p class="note">O preço do cardápio vale para 8 a 10 pessoas, uma travessa; para mais gente, ele acompanha o número de pessoas (para 20, o dobro). Cada prato chega com instruções de finalização: em geral, 20 a 40 minutos de forno. As fotos são ilustrativas: a montagem real pode variar.</p>
   </div>
  </div>
 </section>
@@ -267,6 +281,7 @@ footer a:hover{color:var(--gold)}
   <h2 id="tk">Ceias completas</h2>
   <p class="lead muted" style="margin-top:10px">Para quem não quer decidir prato por prato: pratos principais e acompanhamentos já combinados, para 8 a 10 ou 16 a 20 pessoas.</p>
   <div class="kits" id="kitlist"></div>
+  <p class="fotonota">Fotos ilustrativas. A montagem real pode variar.</p>
  </div>
 </section>
 
@@ -395,6 +410,11 @@ const ESCOLHAS = [
  {re: /^lasanha-a-bolonhesa/, campos: [{k: 'arroz', nome: 'Arroz', ops: ['arroz branco', 'arroz à grega']}]},
  {re: /^caranguejo/, campos: [{k: 'farofa', nome: 'Farofa', ops: ['com bacon', 'sem bacon'], msg: v => 'farofa ' + v}]},
 ];
+/* Fotos ilustrativas (IA): assets/pratos/<id>.webp (800 px) e <id>-p.webp (miniatura). Prato fora da lista aparece sem foto. */
+/* Sem foto por enquanto: caranguejo (a imagem tinha o caranguejo inteiro; o prato é a carne desfiada) e farofa (a imagem tinha bacon; a do cardápio não tem). Voltam com fotos reais. */
+const FOTOS = new Set(['bacalhau-a-gomes-de-sa','camarao-cremoso','lasanha-a-bolonhesa','lasanha-branca','file-ao-molho-madeira','arroz-a-grega','arroz-a-piamontese','arroz-branco']);
+const FOTO_KIT = {'kit-ceia-classica': 'file-ao-molho-madeira', 'kit-ceia-paraense': 'camarao-cremoso', 'kit-grande-ceia-ad': 'grande-ceia'};
+const fotoHTML = (arq, alt, mini) => `<figure class="${mini ? 'foto-prato' : 'kit-foto'}"><img src="assets/pratos/${arq}${mini ? '-p' : ''}.webp" alt="${esc(alt)} (imagem ilustrativa)" loading="lazy" decoding="async" width="${mini ? 360 : 1080}" height="${mini ? 360 : 675}" onerror="this.parentNode.hidden=true"><figcaption${mini ? '' : ' class="ilu"'} aria-hidden="true">imagem ilustrativa</figcaption></figure>`;
 const camposDe = id => (ESCOLHAS.find(e => e.re.test(id)) || {campos: []}).campos;
 let escolha = {};
 try { escolha = JSON.parse(localStorage.getItem('ad-esc') || '{}') || {}; } catch(e) { escolha = {}; }
@@ -425,12 +445,12 @@ function renderTabs(){
 function qty(id){ const q = cart[chave(id, tamDe(id))] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
  $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat === 'Acompanhamentos' ? 'Acompanhamentos extras' : c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Os pratos principais já vêm com o acompanhamento indicado em cada um. Estas são travessas extras, cobradas à parte, para completar a mesa.</p>' : ''}<div class="items">${c.itens.map(i => `
-  <div class="item${noPedido(i.id).length?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(descr(i))}</p>${incluso(i) ? `<p class="inclui"><b>Já vem com</b> ${esc(incluso(i))} <span>(sem custo extra)</span></p>` : ''}<div class="escolhas"><label class="pessoas">Para <select data-tam="${i.id}" aria-label="Para quantas pessoas">${PORCOES.map(n => `<option value="${n}"${n===tamDe(i.id)?' selected':''}>${n}</option>`).join('')}</select> pessoas</label>${camposDe(i.id).map(c => `<label class="pessoas">${esc(c.nome)} <select data-esc="${i.id}" data-k="${c.k}">${c.ops.map(o => `<option${o===valor(i.id, c)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${noPedido(i.id).map(([n, q]) => q + '× para ' + n).join(', ')}</p>` : ''}</div><div class="price">${i.p ? brl(preco(i, tamDe(i.id))) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
+  <div class="item${FOTOS.has(i.id)?' comfoto':''}${noPedido(i.id).length?' on':''}">${FOTOS.has(i.id) ? fotoHTML(i.id, i.n, true) : ''}<div><h4>${esc(i.n)}</h4><p>${esc(descr(i))}</p>${incluso(i) ? `<p class="inclui"><b>Já vem com</b> ${esc(incluso(i))} <span>(sem custo extra)</span></p>` : ''}<div class="escolhas"><label class="pessoas">Para <select data-tam="${i.id}" aria-label="Para quantas pessoas">${PORCOES.map(n => `<option value="${n}"${n===tamDe(i.id)?' selected':''}>${n}</option>`).join('')}</select> pessoas</label>${camposDe(i.id).map(c => `<label class="pessoas">${esc(c.nome)} <select data-esc="${i.id}" data-k="${c.k}">${c.ops.map(o => `<option${o===valor(i.id, c)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${noPedido(i.id).map(([n, q]) => q + '× para ' + n).join(', ')}</p>` : ''}</div><div class="price">${i.p ? brl(preco(i, tamDe(i.id))) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function noPedido(id){ return Object.entries(cart).filter(([k]) => k.startsWith(id + '|')).map(([k,q]) => [+k.split('|')[1], q]).sort((a,b) => a[0]-b[0]);
 }
 function renderKits(){
- $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${k.star?'<span class="tag">Sugestão da casa</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${esc(k.pp || brl(Math.round(k.p / (k.pessoas || 8))))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${FOTO_KIT[k.id] ? fotoHTML(FOTO_KIT[k.id], k.n, false) : ''}${k.star?'<span class="tag">Sugestão da casa</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${esc(k.pp || brl(Math.round(k.p / (k.pessoas || 8))))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <button type="button" class="btn ${k.star?'gold':'line'}" data-kit="${k.id}">${cart[k.id]?'Adicionada ✓':'Escolher esta ceia'}</button></div>`).join('');
 }
 function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + parte(k).p*q, 0); }
