@@ -39,8 +39,8 @@ window.CARDAPIO = {
    "Manhã (9h–12h)",
    "Tarde (13h–17h)"
   ],
-  "minimo": 350,
-  "whatsapp": "5591999143019",
+  "minimo": 450,
+  "whatsapp": "5591991134515",
   "instagram": "adgastronomiabelem",
   "facebook": "https://www.facebook.com/adgastronomiabelem",
   "ceia": "2026-12-24T20:00:00-03:00"
@@ -54,13 +54,13 @@ window.CARDAPIO = {
   "entregas_extenso": "1º a 24 de dezembro",
   "antecedencia": "3 dias",
   "ultimo_dia_entrega": "24",
-  "minimo": "R$ 350",
-  "a_partir": "R$ 90",
-  "linha_avulsos": "Pratos principais e acompanhamentos a partir de R$ 90",
+  "minimo": "R$ 450",
+  "a_partir": "R$ 450",
+  "linha_avulsos": "Pratos principais a partir de R$ 450; acompanhamentos à parte",
   "outras_categorias": "Acompanhamentos no link da bio.",
   "ano": "2026",
   "instagram": "@adgastronomiabelem",
-  "whatsapp": "(91) 99914-3019"
+  "whatsapp": "(91) 99113-4515"
  },
  "menu": [
   {
@@ -70,36 +70,43 @@ window.CARDAPIO = {
      "id": "bacalhau-a-gomes-de-sa",
      "n": "Bacalhau à Gomes de Sá",
      "d": "O clássico português: bacalhau em lascas com batatas, cebola, ovos e azeitonas.",
-     "s": "serve 8 pessoas",
-     "p": 1290
+     "s": "serve 8 a 10 pessoas",
+     "p": null
     },
     {
      "id": "caranguejo-refogado",
      "n": "Caranguejo refogado",
-     "d": "Carne de caranguejo refogada no tempero da casa.",
-     "s": "serve 8 pessoas",
-     "p": 720
+     "d": "Carne de caranguejo refogada no tempero da casa. Acompanha farofa, com ou sem bacon.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 690
     },
     {
      "id": "camarao-cremoso",
      "n": "Camarão cremoso",
-     "d": "Camarão em molho cremoso.",
-     "s": "serve 8 pessoas",
-     "p": 1230
+     "d": "Camarão-rosa médio em molho cremoso de creme de leite, muçarela, requeijão e gorgonzola. Acompanha massa penne.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 850
     },
     {
-     "id": "lasanha-com-ragu-e-molho-de-tomate",
-     "n": "Lasanha com ragu e molho de tomate",
-     "d": "Camadas de massa com ragu de carne e molho de tomate, gratinadas.",
-     "s": "serve 8 pessoas",
-     "p": 630
+     "id": "lasanha-a-bolonhesa",
+     "n": "Lasanha à bolonhesa",
+     "d": "Massa fresca em camadas com carne moída ao molho de tomate caseiro, queijo e presunto. Acompanha arroz branco ou à grega, à sua escolha.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 550
+    },
+    {
+     "id": "lasanha-branca",
+     "n": "Lasanha branca",
+     "d": "Massa fresca em camadas com molho branco caseiro, queijo e peito de peru.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 450
     },
     {
      "id": "file-ao-molho-madeira",
      "n": "Filé ao molho madeira",
-     "d": "Filé ao tradicional molho madeira.",
-     "s": "serve 8 pessoas",
-     "p": 1020
+     "d": "Escalopes ou medalhões de filé ao molho madeira caseiro. Acompanha arroz à grega ou branco, à sua escolha.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 850
     }
    ]
   },
@@ -109,33 +116,78 @@ window.CARDAPIO = {
     {
      "id": "arroz-a-grega",
      "n": "Arroz à grega",
-     "d": "Arroz colorido com legumes.",
-     "s": "serve 8 pessoas",
-     "p": 210
+     "d": "Arroz colorido com cenoura, ervilha, pimentão e uva-passa (opcional).",
+     "s": "serve 8 a 10 pessoas",
+     "p": 110
     },
     {
      "id": "farofa",
      "n": "Farofa",
-     "d": "Farofa da casa.",
-     "s": "serve 8 pessoas",
-     "p": 120
+     "d": "Farofa de manteiga com cebola e alho.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 90
     },
     {
      "id": "arroz-a-piemontesa",
      "n": "Arroz à piemontesa",
-     "d": "Arroz cremoso com queijo.",
-     "s": "serve 8 pessoas",
-     "p": 290
+     "d": "Arroz cremoso com creme de leite, champignon, parmesão, requeijão e bacon.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 220
     },
     {
      "id": "arroz-branco",
      "n": "Arroz branco",
-     "d": "Arroz soltinho, para acompanhar.",
-     "s": "serve 8 pessoas",
-     "p": 90
+     "d": "Arroz soltinho com alho.",
+     "s": "serve 8 a 10 pessoas",
+     "p": 60
     }
    ]
   }
  ],
- "kits": []
+ "kits": [
+  {
+   "id": "kit-ceia-classica",
+   "n": "Ceia Clássica",
+   "pessoas": 8,
+   "ate": 10,
+   "s": "para 8 a 10 pessoas",
+   "p": 890,
+   "pp": "R$ 89 a 111",
+   "star": true,
+   "i": [
+    "Filé ao molho madeira com arroz à grega ou branco",
+    "Farofa"
+   ]
+  },
+  {
+   "id": "kit-ceia-paraense",
+   "n": "Ceia Paraense",
+   "pessoas": 8,
+   "ate": 10,
+   "s": "para 8 a 10 pessoas",
+   "p": 890,
+   "pp": "R$ 89 a 111",
+   "star": false,
+   "i": [
+    "Camarão cremoso com penne",
+    "Farofa"
+   ]
+  },
+  {
+   "id": "kit-grande-ceia-ad",
+   "n": "Grande Ceia AD",
+   "pessoas": 16,
+   "ate": 20,
+   "s": "para 16 a 20 pessoas",
+   "p": 1890,
+   "pp": "R$ 94 a 118",
+   "star": false,
+   "i": [
+    "Camarão cremoso com penne",
+    "Filé ao molho madeira com arroz",
+    "Arroz à piemontesa",
+    "Farofa"
+   ]
+  }
+ ]
 };
