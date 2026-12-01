@@ -287,7 +287,7 @@ footer a:hover{color:var(--gold)}
     <div><h4>Ingredientes escolhidos</h4><p>Bacalhau do Porto (Gadus morhua), camarão, carne de caranguejo e filé selecionados.</p></div>
     <div><h4>Agenda limitada</h4><p>Aceitamos um número fixo de encomendas por data. Quando lota, fecha.</p></div>
     <div><h4>Pronto para servir</h4><p>Tudo pré-preparado, com cartão de finalização prato a prato.</p></div>
-    <div><h4>Embalagem de presente</h4><p>Travessas e caixas que podem ir direto para a mesa ou para presentear.</p></div>
+    <div><h4>Direto ao forno</h4><p>Cada prato chega na própria travessa, que vai direto ao forno. Sem louça extra para separar.</p></div>
    </div>
   </div>
  </div>
@@ -297,7 +297,7 @@ footer a:hover{color:var(--gold)}
  <div class="wrap">
   <div><h2 id="tf">Dúvidas</h2><p class="muted" style="margin-top:12px">Não achou a sua? Fale com a gente pelo WhatsApp.</p></div>
   <div>
-   <details open><summary>Até quando posso encomendar?</summary><p>Até <span data-c="prazo_extenso">20 de dezembro</span> ou até preencher a agenda, o que vier primeiro. Para qualquer data, peça com pelo menos <span data-c="antecedencia">3 dias</span> de antecedência. Recomendamos reservar cedo, principalmente para a véspera de Natal.</p></details>
+   <details open><summary>Até quando posso encomendar?</summary><p>Até <span data-c="prazo_extenso">20 de dezembro</span> ou até preencher a agenda, o que vier primeiro. Para qualquer data, peça com pelo menos <span data-c="antecedencia">3 dias</span> de antecedência; com bacalhau, 4 dias, por causa do dessalgue. Recomendamos reservar cedo, principalmente para a véspera de Natal.</p></details>
    <details><summary>Quais bairros vocês atendem?</summary><p>Entregamos em Belém e em parte de Ananindeua. A taxa de entrega é informada na confirmação, conforme o bairro.</p></details>
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
    <details><summary>Posso retirar em vez de receber em casa?</summary><p>Pode. No pedido, escolha <b>Retirada</b>: combinamos o local e o horário pelo WhatsApp.</p></details>
@@ -398,7 +398,7 @@ function renderTabs(){
 function qty(id){ const q = cart[chave(id, tamDe(id))] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
  $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Escolha à vontade: quais e quantos quiser. Também dá para marcar no pedido.</p>' : ''}<div class="items">${c.itens.map(i => `
-  <div class="item${noPedido(i.id).length?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">Travessa · ${esc(i.s || 'serve 8 a 10 pessoas')}</p>${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${trav(i, noPedido(i.id).reduce((s, [, q]) => s + q, 0))}</p>` : ''}</div><div class="price">${i.p ? brl(i.p) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
+  <div class="item${noPedido(i.id).length?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">Travessa · ${esc(i.s || 'serve 8 a 10 pessoas')}</p>${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${trav(i, noPedido(i.id).reduce((s, [, q]) => s + q, 0))}</p>` : ''}</div><div class="price">${i.p ? brl(i.p) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function noPedido(id){ return Object.entries(cart).filter(([k]) => k.startsWith(id + '|')).map(([k,q]) => [+k.split('|')[1], q]).sort((a,b) => a[0]-b[0]);
 }
@@ -424,12 +424,18 @@ function renderAcomp(){
  if (!g) { $('acomps').style.display = 'none'; return; }
  $('acomplist').innerHTML = g.itens.map(i => { const np = noPedido(i.id); return `<label class="opt"><input type="checkbox" data-ac="${i.id}" ${np.length ? 'checked' : ''}> ${esc(i.n)}${np.length ? ' (' + np.map(([, q]) => q + (q > 1 ? ' travessas' : ' travessa')).join(', ') + ')' : ''}</label>`; }).join('');
 }
+/* Bacalhau precisa de dessalgue: pedido com 4 dias de antecedência (o padrão vem de CFG.antecedencia).
+   Vale para o prato avulso e para qualquer ceia completa que leve bacalhau. */
+const ANTEC = CFG.antecedencia ?? 3;
+const DIAS_BACALHAU = 4;
+const prazoDe = id => /bacalhau/i.test(id) || (KITS.find(k => k.id === id)?.i || []).some(t => /bacalhau/i.test(t)) ? Math.max(ANTEC, DIAS_BACALHAU) : ANTEC;
+const antecPedido = () => Object.keys(cart).reduce((m, k) => Math.max(m, prazoDe(k.split('|')[0])), ANTEC);
 /* Entregas em período: qualquer dia entre a primeira e a última data, com antecedência mínima. */
 function opcoesData(){
  const DS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
  if (CFG.intervalo && CFG.entregas && CFG.entregas.length === 2) {
   const [a, b] = CFG.entregas.map(x => new Date(x + 'T12:00:00-03:00'));
-  const min = new Date(); min.setHours(12, 0, 0, 0); min.setDate(min.getDate() + (CFG.antecedencia ?? 3));
+  const min = new Date(); min.setHours(12, 0, 0, 0); min.setDate(min.getDate() + antecPedido());
   const ops = [];
   for (const d = new Date(Math.max(a, min)); d <= b; d.setDate(d.getDate() + 1)) ops.push(String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + ' (' + DS[d.getDay()] + ')');
   if (ops.length) return ops;
@@ -437,7 +443,15 @@ function opcoesData(){
  return CFG.opcoes_entrega || [];
 }
 function modo(){ const r = document.querySelector('input[name=modo]:checked'); return r ? r.value : 'entrega'; }
-function all3(){ renderMenu(); renderKits(); renderSummary(); renderAcomp(); }
+function renderDatas(){
+ const ops = opcoesData(), sel = $('data'), atual = sel.value;
+ if (ops.length && ops.join('|') !== [...sel.options].map(o => o.value).join('|')) {
+  sel.innerHTML = ops.map(o => `<option>${esc(o)}</option>`).join('');
+  if (ops.includes(atual)) sel.value = atual;
+ }
+ $('ldata').textContent = (modo() === 'retirada' ? 'Data de retirada' : 'Data de entrega') + (antecPedido() > ANTEC ? ' (com bacalhau, ' + antecPedido() + ' dias de antecedência)' : '');
+}
+function all3(){ renderMenu(); renderKits(); renderSummary(); renderAcomp(); renderDatas(); }
 
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; filtro = b.textContent; renderTabs(); renderMenu(); });
 $('menu').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(!b) return; const k = chave(b.dataset.id, tamDe(b.dataset.id)); cart[k] = Math.max(0,(cart[k]||0)+ +b.dataset.d); if(!cart[k]) delete cart[k]; all3(); });
@@ -445,7 +459,7 @@ $('acomplist').addEventListener('change', e => { const id = e.target.dataset.ac;
 document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => {
  const ret = modo() === 'retirada';
  $('lbairro').style.display = ret ? 'none' : '';
- $('ldata').textContent = ret ? 'Data de retirada' : 'Data de entrega';
+ renderDatas();
 }));
 $('kitlist').addEventListener('click', e => { const b = e.target.closest('button[data-kit]'); if(!b) return; const id=b.dataset.kit; if(cart[id]) delete cart[id]; else cart[id]=1; all3(); });
 
@@ -467,7 +481,6 @@ $('f').addEventListener('submit', e => {
 });
 
 document.querySelectorAll('[data-c]').forEach(el => { const v = TX[el.dataset.c]; if (v) el.textContent = v; });
-{ const ops = opcoesData(); if (ops.length) $('data').innerHTML = ops.map(o => `<option>${esc(o)}</option>`).join(''); }
 if (CFG.turnos && CFG.turnos.length) $('turno').innerHTML = CFG.turnos.map(o => `<option>${esc(o)}</option>`).join('');
 if (CFG.instagram) { $('ig').href = 'https://instagram.com/' + encodeURIComponent(CFG.instagram); $('ig').textContent = '@' + CFG.instagram; }
 if (CFG.facebook && /^https:\/\//.test(CFG.facebook)) $('fb').href = CFG.facebook;
