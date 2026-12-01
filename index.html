@@ -96,6 +96,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .item h4{font:500 22px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
 .item p{font-size:15px;color:var(--muted);line-height:1.5}
 .item .serve{font-size:14px;color:var(--gold2);margin-top:4px}
+.item .inclui{font-size:15px;color:var(--wine);margin-top:6px}
+.item .inclui b{font-weight:500}
 .item .pessoas{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--gold2);margin-top:8px}
 .item .pessoas select{font:500 15px Jost,sans-serif;color:var(--wine);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 30px 5px 12px;min-height:36px;cursor:pointer}
 .item .nopedido{font-size:13.5px;color:var(--wine);margin-top:4px}
@@ -247,7 +249,7 @@ footer a:hover{color:var(--gold)}
     <h2 id="tc">Cardápio de Natal</h2>
     <div class="rule"><i></i></div>
    </div>
-   <p class="muted">Escolha os pratos e quantas travessas de cada um. Cada travessa serve 8 a 10 pessoas. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
+   <p class="muted">Escolha os pratos e quantas travessas de cada um. Cada travessa serve 8 a 10 pessoas, e o prato principal já vem com o acompanhamento indicado nele. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
   </div>
   <div class="card">
    <div class="tabs" role="group" aria-label="Filtrar cardápio" id="tabs"></div>
@@ -302,6 +304,7 @@ footer a:hover{color:var(--gold)}
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
    <details><summary>Posso retirar em vez de receber em casa?</summary><p>Pode. No pedido, escolha <b>Retirada</b>: combinamos o local e o horário pelo WhatsApp.</p></details>
    <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> por pedido.</p></details>
+   <details><summary>Os pratos já vêm com acompanhamento?</summary><p>Os que vêm mostram no cardápio, na linha <b>Já vem com</b>: arroz, farofa ou massa, conforme o prato. A seção <b>Acompanhamentos extras</b> é de travessas à parte, para completar a mesa.</p></details>
    <details><summary>Quantas pessoas cada prato serve?</summary><p>Cada prato vem em uma travessa que serve de 8 a 10 pessoas. Para 16 a 20 pessoas, peça 2 travessas, do mesmo prato ou de pratos diferentes.</p></details>
    <details><summary>Posso adaptar para restrições alimentares?</summary><p>Alguns pratos podem ser feitos sem glúten ou sem lactose. Avise no pedido e confirmamos o que é possível.</p></details>
    <details><summary>Posso cancelar ou mudar a data?</summary><p>Alterações são aceitas até 72 horas antes da entrega, conforme disponibilidade. Depois disso os insumos já estão comprados e o sinal não é devolvido.</p></details>
@@ -326,8 +329,8 @@ footer a:hover{color:var(--gold)}
    <label><span id="ldata">Data de entrega</span><select id="data"><option>23/12 (quarta-feira)</option><option>24/12 (quinta-feira)</option></select></label>
    <label>Período<select id="turno"><option>Manhã (9h–12h)</option><option>Tarde (13h–17h)</option></select></label>
    <label class="full" id="lbairro">Bairro<input id="bairro" autocomplete="address-level3" required></label>
-   <fieldset class="full escolha" id="acomps"><legend>Acompanhamentos (escolha à vontade)</legend><div id="acomplist" style="display:contents"></div></fieldset>
-   <label class="full">Observações e escolhas<textarea id="obs" placeholder="Ex.: farofa do caranguejo sem bacon · filé em medalhões · arroz branco · restrições"></textarea></label>
+   <fieldset class="full escolha" id="acomps"><legend>Acompanhamentos extras (cobrados à parte)</legend><div id="acomplist" style="display:contents"></div></fieldset>
+   <label class="full">Observações e escolhas<textarea id="obs" placeholder="Ex.: farofa do caranguejo sem bacon · filé em medalhões · arroz branco no filé · restrições"></textarea></label>
    <p class="err full" id="err"></p>
    <button class="btn gold full" id="enviar" type="submit">Enviar pedido pelo WhatsApp</button>
   </form>
@@ -376,6 +379,10 @@ const trav = (i, q) => q + (q === 1 ? ' travessa' : ' travessas') + ' · ' + bas
 const chave = (id, n) => id + '|' + n;
 const parte = k => { const [id, n] = k.split('|'); const i = all[id]; return {id, i, n: n ? +n : null, p: i ? (n ? preco(i, +n) : (i.p || 0)) : 0}; };
 const tamDe = id => base(all[id]);
+/* "Acompanha X." no fim da descrição (cardapio.js) é o que já vem no prato: vira a linha "Já vem com X". */
+const ACOMP = /\s*Acompanha ([^.]+)\.?\s*$/;
+const incluso = i => ((i && i.d || '').match(ACOMP) || [])[1] || '';
+const descr = i => (i && i.d || '').replace(ACOMP, '');
 try { localStorage.removeItem('ad-tam'); } catch(e) {}
 KITS.forEach(k => all[k.id] = {n:k.n + ' (' + k.s + ')', p:k.p});
 let cart = {};
@@ -397,8 +404,8 @@ function renderTabs(){
 }
 function qty(id){ const q = cart[chave(id, tamDe(id))] || 0; return `<div class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Remover um">−</button><output>${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Adicionar um">+</button></div>`; }
 function renderMenu(){
- $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Escolha à vontade: quais e quantos quiser. Também dá para marcar no pedido.</p>' : ''}<div class="items">${c.itens.map(i => `
-  <div class="item${noPedido(i.id).length?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(i.d)}</p><p class="serve">Travessa · ${esc(i.s || 'serve 8 a 10 pessoas')}</p>${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${trav(i, noPedido(i.id).reduce((s, [, q]) => s + q, 0))}</p>` : ''}</div><div class="price">${i.p ? brl(i.p) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
+ $('menu').innerHTML = MENU.filter(c => filtro==='Tudo' || c.cat===filtro).map(c => `<div class="cat"><h3>${esc(c.cat === 'Acompanhamentos' ? 'Acompanhamentos extras' : c.cat)}</h3>${c.cat === 'Acompanhamentos' ? '<p class="dica">Os pratos principais já vêm com o acompanhamento indicado em cada um. Estas são travessas extras, cobradas à parte, para completar a mesa.</p>' : ''}<div class="items">${c.itens.map(i => `
+  <div class="item${noPedido(i.id).length?' on':''}"><div><h4>${esc(i.n)}</h4><p>${esc(descr(i))}</p>${incluso(i) ? `<p class="inclui"><b>Já vem com</b> ${esc(incluso(i))}</p>` : ''}<p class="serve">Travessa · ${esc(i.s || 'serve 8 a 10 pessoas')}</p>${prazoDe(i.id) > ANTEC ? `<p class="serve">Peça com ${prazoDe(i.id)} dias de antecedência, por causa do dessalgue.</p>` : ''}${noPedido(i.id).length ? `<p class="nopedido">No pedido: ${trav(i, noPedido(i.id).reduce((s, [, q]) => s + q, 0))}</p>` : ''}</div><div class="price">${i.p ? brl(i.p) : 'Sob consulta'}</div>${qty(i.id)}</div>`).join('')}</div></div>`).join('');
 }
 function noPedido(id){ return Object.entries(cart).filter(([k]) => k.startsWith(id + '|')).map(([k,q]) => [+k.split('|')[1], q]).sort((a,b) => a[0]-b[0]);
 }
