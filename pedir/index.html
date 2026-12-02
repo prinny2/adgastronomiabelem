@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fale com a Adriana · AD Gastronomia</title>
+<meta name="description" content="Encomende a sua ceia de Natal pelo WhatsApp da AD Gastronomia, por Adriana.">
+<meta property="og:title" content="Fale com a Adriana pelo WhatsApp">
+<meta property="og:description" content="Ceia de Natal por encomenda em Belém. Pedidos até 20/12, entregas de 1º a 22/12.">
+<meta property="og:image" content="https://adgastronomia.com.br/assets/previa-link.png">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(110% 85% at 50% 35%,#6A1A2A 0,#570F1C 50%,#3A0A13 100%);color:#F4ECE0;font:17px/1.5 system-ui,-apple-system,sans-serif;text-align:center;padding:24px 16px}
+main{max-width:420px}
+img{width:120px;height:auto;margin-bottom:18px}
+h1{font:500 30px/1.15 Georgia,serif;letter-spacing:.06em}
+.por{font:italic 20px Georgia,serif;color:#C9A66B;margin-top:4px}
+p{margin-top:16px;color:#E2CFBB}
+a.btn{display:block;margin-top:24px;padding:16px 20px;border-radius:999px;background:#25D366;color:#0b2e16;font-weight:700;font-size:18px;text-decoration:none}
+small{display:block;margin-top:18px;color:#C9B3A6;font-size:14px}
+</style></head><body>
+<main>
+ <img src="../assets/emblema-claro-web.png" alt="">
+ <h1>AD GASTRONOMIA</h1>
+ <div class="por">por Adriana</div>
+ <p>Abrindo o WhatsApp da Adriana para a sua encomenda de Natal…</p>
+ <a class="btn" id="zap" href="https://wa.me/5591991134515">Abrir o WhatsApp</a>
+ <small>Pedidos até 20/12 · entregas de 1º a 22/12 em Belém<br>(91) 99113-4515</small>
+</main>
+<script>
+// Mensagem já escrita; ?de=insta / ?de=face / ?de=anuncio / ?de=qr diz de onde a pessoa veio (só aparece no texto da conversa)
+var origem={insta:"pelo Instagram",ig:"pelo Instagram",face:"pelo Facebook",fb:"pelo Facebook",anuncio:"pelo anúncio",qr:"pelo QR code",site:"pelo site"};
+var de=(new URLSearchParams(location.search).get("de")||"").toLowerCase();
+var txt="Olá, Adriana! Vim "+(origem[de]||"pelo link")+" e quero encomendar a minha ceia de Natal.";
+var url="https://wa.me/5591991134515?text="+encodeURIComponent(txt);
+document.getElementById("zap").href=url;
+setTimeout(function(){location.replace(url)},400);
+</script>
+</body></html>
