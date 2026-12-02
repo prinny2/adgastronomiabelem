@@ -271,12 +271,12 @@ footer a:hover{color:var(--gold)}
     <h2 id="tc">Cardápio de Natal</h2>
     <div class="rule"><i></i></div>
    </div>
-   <p class="muted">Escolha os pratos, para quantas pessoas e o que preferir em cada um: arroz, ponto da carne, farofa com ou sem bacon. Cada prato já vem completo, com o acompanhamento indicado nele. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
+   <p class="muted">Escolha os pratos, para quantas pessoas e o que preferir em cada um: ponto da carne, arroz do filé, farofa com ou sem bacon. Quando o prato tem acompanhamento, ele já vem junto e aparece indicado nele. Seu pedido é montado aqui embaixo e enviado pelo WhatsApp para confirmarmos a data.</p>
   </div>
   <div class="card">
    <div class="tabs" role="group" aria-label="Filtrar cardápio" id="tabs"></div>
-   <div id="menu"></div>
-   <p class="note">Os preços são de referência e podem variar conforme o pedido: a Adriana confirma o valor final com você pelo WhatsApp. O preço do cardápio vale para 8 a 10 pessoas, uma travessa; para mais gente, ele acompanha o número de pessoas (para 20, o dobro). Cada prato chega com instruções de finalização: em geral, 20 a 40 minutos de forno. As fotos são ilustrativas: a montagem real pode variar.</p>
+   <div id="menu"><noscript><p class="note">Para ver o cardápio com preços, ative o JavaScript do navegador ou peça direto pelo WhatsApp: <a href="https://wa.me/5591991134515">(91) 99113-4515</a>. Pedidos até 20/12 · entregas de 1º a 22/12 · valores de referência.</p></noscript></div>
+   <p class="note">Os preços são de referência e podem variar conforme o pedido: a Adriana confirma o valor final com você pelo WhatsApp. O preço do cardápio vale para 8 a 10 pessoas, uma travessa; para mais gente (até 16), ele acompanha o número de pessoas. Cada prato chega com instruções de finalização: em geral, 20 a 40 minutos de forno. As fotos são ilustrativas: a montagem real pode variar.</p>
   </div>
  </div>
 </section>
@@ -327,8 +327,8 @@ footer a:hover{color:var(--gold)}
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
    <details><summary>Posso retirar em vez de receber em casa?</summary><p>Pode. No pedido, escolha <b>Retirada</b>: combinamos o local e o horário pelo WhatsApp.</p></details>
    <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> por pedido.</p></details>
-   <details><summary>Os pratos já vêm com acompanhamento?</summary><p>Sim, cada prato já vem completo. O acompanhamento aparece no cardápio, na linha <b>Já vem com</b>: farofa no caranguejo, penne no camarão, arroz à grega ou branco no filé e na lasanha à bolonhesa, sem custo extra. A lasanha branca e o bacalhau à Gomes de Sá já são pratos completos.</p></details>
-   <details><summary>Quantas pessoas cada prato serve?</summary><p>Você escolhe no cardápio, de 8 a 40 pessoas. O preço do cardápio vale para 8 a 10 pessoas (uma travessa); acima disso, ele acompanha o número de pessoas: para 20, o dobro.</p></details>
+   <details><summary>Os pratos já vêm com acompanhamento?</summary><p>Alguns, sim. O acompanhamento aparece no cardápio, na linha <b>Já vem com</b>: farofa no caranguejo, penne no camarão e arroz à grega ou branco no filé, sem custo extra. As lasanhas (à bolonhesa e branca) e o bacalhau à Gomes de Sá vêm sem acompanhamento.</p></details>
+   <details><summary>Quantas pessoas cada prato serve?</summary><p>Você escolhe no cardápio, de 8 a 16 pessoas. O preço do cardápio vale para 8 a 10 pessoas (uma travessa); acima disso, ele acompanha o número de pessoas. Para mais de 16, fale com a Adriana pelo WhatsApp.</p></details>
    <details><summary>Posso adaptar para restrições alimentares?</summary><p>Alguns pratos podem ser feitos sem glúten ou sem lactose. Avise no pedido e confirmamos o que é possível.</p></details>
    <details><summary>Posso cancelar ou mudar a data?</summary><p>Alterações são aceitas até 72 horas antes da entrega, conforme disponibilidade. Depois disso os insumos já estão comprados e o sinal não é devolvido.</p></details>
   </div>
@@ -349,7 +349,7 @@ footer a:hover{color:var(--gold)}
   <form id="f" novalidate>
    <label class="full">Nome<input id="nome" autocomplete="name" required></label>
    <fieldset class="full escolha"><legend>Como prefere receber?</legend><label class="opt"><input type="radio" name="modo" value="entrega" checked> Entrega em casa</label><label class="opt"><input type="radio" name="modo" value="retirada"> Retirada</label></fieldset>
-   <label><span id="ldata">Data de entrega</span><select id="data"><option>23/12 (quarta-feira)</option><option>24/12 (quinta-feira)</option></select></label>
+   <label><span id="ldata">Data de entrega</span><select id="data"><option value="">Escolha a data (1º a 22/12)</option></select></label>
    <label>Período<select id="turno"><option>Manhã (9h–12h)</option><option>Tarde (13h–17h)</option></select></label>
    <label class="full" id="lbairro">Bairro<input id="bairro" autocomplete="address-level3" required></label>
    <fieldset class="full escolha" id="acomps"><legend>Acompanhamentos</legend><div id="acomplist" style="display:contents"></div></fieldset>
@@ -399,7 +399,7 @@ const all = {};
 MENU.forEach(c => c.itens.forEach(i => all[i.id] = i));
 /* Para quantas pessoas: 14 opções. Uma travessa serve 8 a 10 (campo "s"), então 8 e 10 custam o preço do cardápio;
    acima de 10, o preço acompanha as pessoas, arredondado para cima em R$ 10 (20 pessoas = 2 travessas = o dobro). */
-const PORCOES = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 35, 40];
+const PORCOES = [8, 10, 12, 14, 16]; /* 02/12: máximo 16 pessoas (Vinícius) */
 const base = i => parseInt(((i && i.s) || '').match(/\d+/)?.[0]) || 8;
 const ate = i => parseInt(((i && i.s) || '').match(/\d+/g)?.[1]) || 10;
 const preco = (i, n) => !(i && i.p) ? 0 : (n <= ate(i) ? i.p : Math.ceil(i.p * n / ate(i) / 10) * 10);
@@ -414,7 +414,7 @@ const ESCOLHAS = [
   {k: 'corte', nome: 'Corte', ops: ['em escalopes', 'em medalhões']},
   {k: 'ponto', nome: 'Ponto da carne', ops: ['mal passado', 'ao ponto', 'bem passado'], pad: 1},
   {k: 'arroz', nome: 'Arroz', ops: ['arroz à grega', 'arroz branco']}]},
- {re: /^lasanha-a-bolonhesa/, campos: [{k: 'arroz', nome: 'Arroz', ops: ['arroz branco', 'arroz à grega']}]},
+ /* 02/12: lasanhas sem acompanhamento (Vinícius); nada de arroz ou farofa nelas */
  {re: /^caranguejo/, campos: [{k: 'farofa', nome: 'Farofa', ops: ['com bacon', 'sem bacon'], msg: v => 'farofa ' + v}]},
 ];
 /* Fotos ilustrativas (IA): assets/pratos/<id>.webp (800 px) e <id>-p.webp (miniatura). Prato fora da lista aparece sem foto. */
@@ -465,7 +465,7 @@ function renderMenu(){
 function noPedido(id){ return Object.entries(cart).filter(([k]) => k.startsWith(id + '|')).map(([k,q]) => [+k.split('|')[1], q]).sort((a,b) => a[0]-b[0]);
 }
 function renderKits(){
- $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${FOTO_KIT[k.id] ? fotoHTML(FOTO_KIT[k.id], k.n, false) : ''}${k.star?'<span class="tag">Sugestão da casa</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· ${esc(k.pp || brl(Math.round(k.p / (k.pessoas || 8))))} por pessoa</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ $('kitlist').innerHTML = KITS.map(k => `<div class="kit${k.star?' star':''}">${FOTO_KIT[k.id] ? fotoHTML(FOTO_KIT[k.id], k.n, false) : ''}${k.star?'<span class="tag">Sugestão da casa</span>':''}<h3>${esc(k.n)}</h3><p class="muted">${esc(k.s)}</p><div class="p">${brl(k.p)} <small>· valor de referência</small></div><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <button type="button" class="btn ${k.star?'gold':'line'}" data-kit="${k.id}">${cart[k.id]?'Adicionada ✓':'Escolher esta ceia'}</button>${zapCeia(k)}</div>`).join('');
 }
 function total(){ return Object.entries(cart).reduce((s,[k,q]) => s + parte(k).p*q, 0); }
