@@ -92,6 +92,7 @@ textarea{min-height:96px}
 <script>
 {
 const ZAP_AD="5591991134515", SITE="https://adgastronomia.com.br";
+const ORIGENS=["Anúncio","Instagram","Facebook","Link do site","Indicação","Outro"];
 const PRATOS=[["Ceia de Filé","8 a 10 pessoas",890],["Ceia de Camarão","8 a 10 pessoas",890],["Grande Mesa AD","16 a 20 pessoas",1890],["Caranguejo com farofa","travessa, 8 a 10 pessoas",690],["Camarão cremoso com penne","travessa, 8 a 10 pessoas",850],["Filé ao molho madeira com arroz","travessa, 8 a 10 pessoas",850],["Lasanha à bolonhesa","travessa, 8 a 10 pessoas",550],["Lasanha branca","travessa, 8 a 10 pessoas",450],["Bacalhau à Gomes de Sá","valor combinado",0]];
 const ETAPAS=[["novo","🌱","Novo contato","Responda no WhatsApp: pergunte a data e para quantas pessoas."],["conversa","💬","Conversando","Sugira uma ceia e combine o valor final."],["orcamento","📨","Orçamento enviado","A data só fica garantida quando o sinal cair no banco. Se não responder em 1 dia, mande um lembrete gentil."],["sinal","✅","Sinal pago","Agora sim: compre os ingredientes e mande o horário na véspera."],["preparo","👩‍🍳","Em preparo","Mãos à obra! Antes de sair, confira se o saldo caiu no banco."],["saiu","🛵","Saiu para entrega","Depois da entrega, toque em Avançar."],["entregue","🎉","Entregue","Peça uma foto e um depoimento para postar. 📸"],["perdido","🍂","Perdido","Tudo bem. Se a pessoa voltar, mude a etapa."]];
 const PAG={a:["⏳","Aguardando sinal"],s:["✅","Sinal confirmado"],p:["🔔","Saldo pendente"],q:["💚","Quitado"]};
@@ -186,7 +187,10 @@ V.inicio=()=>{
 V.pedidos=()=>{
   const ord=p=>["sinal","preparo","saiu","entregue"].includes(p.etapa)?1:p.etapa==="perdido"?2:0;
   const lista=[...S.pedidos].sort((a,b)=>ord(a)-ord(b)||(a.data||"9").localeCompare(b.data||"9"));
-  return {titulo:"Pedidos",html:`<button class="btn" onclick="location.hash='form'">＋ Anotar novo pedido</button><div style="height:14px"></div>
+  const fechado=p=>["sinal","preparo","saiu","entregue"].includes(p.etapa);
+  const porOrig=ORIGENS.concat(["Sem origem"]).map(o=>{const ps=S.pedidos.filter(p=>(p.origem||"Sem origem")===o&&p.etapa!=="perdido");const fe=ps.filter(fechado);return [o,ps.length,fe.length,fe.reduce((s,p)=>s+(p.valorFinal||0),0)]}).filter(x=>x[1]>0);
+  const resumoOrig=S.pedidos.some(p=>p.origem)?`<div class="card"><h2>🧭 De onde vêm os pedidos</h2>${porOrig.map(([o,n,fe,v])=>`<div class="row"><span>${esc(o)}</span><span>${n} conversa${n>1?"s":""} · <b>${fe} fechado${fe===1?"":"s"}</b>${v?" · "+reais(v):""}</span></div>`).join("")}<div class="mut" style="font-size:14px">Fechado = sinal confirmado ou mais adiante.</div></div>`:"";
+  return {titulo:"Pedidos",html:`<button class="btn" onclick="location.hash='form'">＋ Anotar novo pedido</button><div style="height:14px"></div>${resumoOrig}
   ${lista.length?lista.map(p=>`<a class="card" href="#pedido/${p.id}"><div class="row"><b style="font-size:20px">${esc(p.nome)}</b><span class="tag ${ord(p)===1?"ok":""}">${etapa(p)[1]} ${etapa(p)[2]}</span></div>
   ${p.itens.length?`<div class="mut">${esc(resumo(p))}</div>`:""}<div class="row" style="justify-content:flex-start;gap:14px;margin-top:4px">${base(p)?`<b>${p.valorFinal>0?reais(p.valorFinal):"≈ "+reais(totalRef(p))}</b>`:""}${p.data?`<span>📅 ${dia(p.data)}</span>`:""}${p.bairro?`<span>📍 ${esc(p.bairro)}</span>`:""}</div><div class="next">👉 ${esc(etapa(p)[3])}</div></a>`).join("")
   :`<div class="card" style="text-align:center"><div style="font-size:44px">🌱</div>Nenhum pedido ainda. Quando alguém chamar no WhatsApp, toque em “Anotar novo pedido” e escreva o nome.</div>`}`};
@@ -211,7 +215,7 @@ V.pedido=id=>{
   }
   pag+=`<p class="mut" style="margin-top:10px;font-size:14px">Comprovante que a cliente manda não basta: só toque em “Conferi no banco” depois de ver o dinheiro no extrato.</p></div>`;
   return {titulo:p.nome,html:`<div class="card"><h2>${e[1]} ${e[2]}</h2><div style="font-size:19px">👉 ${esc(e[3])}</div>${prox&&p.etapa!=="perdido"?`<button class="btn" id="avancar">${prox[1]} Avançar: ${prox[2]}</button>`:""}</div>
-  <div class="card">${p.itens.length?`<div style="font-size:19px">${esc(resumo(p))}</div>`:""}${p.data?`<div>📅 ${dia(p.data)} · ${esc(p.periodo)}</div>`:""}${p.bairro?`<div>📍 ${esc(p.bairro)}</div>`:""}${p.obs?`<div class="mut">${esc(p.obs)}</div>`:""}</div>
+  <div class="card">${p.itens.length?`<div style="font-size:19px">${esc(resumo(p))}</div>`:""}${p.data?`<div>📅 ${dia(p.data)} · ${esc(p.periodo)}</div>`:""}${p.bairro?`<div>📍 ${esc(p.bairro)}</div>`:""}${p.origem?`<div>🧭 Veio de: ${esc(p.origem)}</div>`:""}${p.obs?`<div class="mut">${esc(p.obs)}</div>`:""}</div>
   ${pag}
   <a class="btn" href="${zap(p.zap,mensagem(p))}">💬 ${p.zap?"Mandar mensagem para "+esc(primeiro(p)):"Mandar mensagem no WhatsApp"}</a>
   <button class="btn sec" id="copiar">📋 Copiar mensagem</button>
@@ -241,7 +245,9 @@ V.form=id=>{
   const f=p?JSON.parse(JSON.stringify(p)):{id:"p"+Date.now(),nome:"",zap:"",itens:[],extra:0,taxa:0,data:"",periodo:"Noite",bairro:"",obs:"",etapa:"novo",pag:"a",forma:"pix",valorFinal:0,criado:Date.now()};
   const q=n=>(f.itens.find(x=>x[0]===n)||[0,0])[1];
   return {titulo:p?"Editar pedido":"Novo pedido",html:`<div class="card"><label for="nome">Nome do cliente</label><input id="nome" value="${esc(f.nome)}" autocomplete="off">
-  <label for="zapc">WhatsApp (com DDD)</label><input id="zapc" inputmode="tel" value="${esc(f.zap)}"></div>
+  <label for="zapc">WhatsApp (com DDD)</label><input id="zapc" inputmode="tel" value="${esc(f.zap)}">
+  <label>Como chegou até a senhora</label><div class="seg" id="orig" style="flex-wrap:wrap">${ORIGENS.map(x=>`<button type="button" class="${f.origem===x?"on":""}">${x}</button>`).join("")}</div>
+  <div class="mut" style="font-size:14px">Se a conversa começou com o quadrinho “anúncio do Instagram/Facebook”, é Anúncio.</div></div>
   <div class="card"><h2>O que a pessoa quer</h2>${PRATOS.map(([n,d,pr],i)=>`<div class="step"><div class="n">${esc(n)}<small>${pr?reais(pr)+" (referência)":d}</small></div><div class="qty"><button type="button" data-m="${i}" aria-label="Menos ${esc(n)}">−</button><b id="q${i}" aria-live="polite">${q(n)}</b><button type="button" data-p="${i}" aria-label="Mais ${esc(n)}">+</button></div></div>`).join("")}
   <label for="extra">Bacalhau ou extra (R$)</label><input id="extra" inputmode="numeric" value="${f.extra||""}"></div>
   <div class="card"><h2>Entrega</h2><label for="data">Dia (1º a 22/12)</label><input id="data" type="date" min="${minData()}" max="2026-12-22" value="${f.data}">
@@ -257,6 +263,7 @@ V.form=id=>{
     document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>mud(+b.dataset.p,1));
     document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mud(+b.dataset.m,-1));
     document.querySelectorAll("#per button").forEach(b=>b.onclick=()=>{f.periodo=b.textContent;document.querySelectorAll("#per button").forEach(x=>x.classList.toggle("on",x===b))});
+    document.querySelectorAll("#orig button").forEach(b=>b.onclick=()=>{f.origem=f.origem===b.textContent?"":b.textContent;document.querySelectorAll("#orig button").forEach(x=>x.classList.toggle("on",x.textContent===f.origem))});
     ["#extra","#taxa"].forEach(s=>$(s).oninput=tot); tot();
     $("#salvarp").onclick=()=>{f.nome=$("#nome").value.trim();if(!f.nome)return aviso("Escreva o nome do cliente");f.zap=$("#zapc").value.replace(/\D/g,"");f.data=$("#data").value;f.bairro=$("#bairro").value.trim();f.obs=$("#obs").value.trim();f.etapa=$("#et").value;
       if(p)Object.assign(p,f);else S.pedidos.push(f); if(salvar()){aviso("Pedido salvo 💛");ir("pedido/"+f.id)}};
