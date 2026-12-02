@@ -5,7 +5,7 @@ window.CARDAPIO = {
   "prazo": "2026-12-20",
   "entregas": [
    "2026-12-01",
-   "2026-12-24"
+   "2026-12-22"
   ],
   "intervalo": true,
   "antecedencia": 3,
@@ -31,9 +31,7 @@ window.CARDAPIO = {
    "19/12 (sábado)",
    "20/12 (domingo)",
    "21/12 (segunda-feira)",
-   "22/12 (terça-feira)",
-   "23/12 (quarta-feira)",
-   "24/12 (quinta-feira)"
+   "22/12 (terça-feira)"
   ],
   "turnos": [
    "Manhã (9h–12h)",
@@ -48,15 +46,15 @@ window.CARDAPIO = {
  "textos": {
   "prazo": "20/12",
   "prazo_extenso": "20 de dezembro",
-  "entregas": "1º a 24/12",
-  "entregas_frase": "de 1º a 24/12",
-  "entregas_ou": "qualquer dia de 1º a 24/12",
-  "entregas_extenso": "1º a 24 de dezembro",
+  "entregas": "1º a 22/12",
+  "entregas_frase": "de 1º a 22/12",
+  "entregas_ou": "qualquer dia de 1º a 22/12",
+  "entregas_extenso": "1º a 22 de dezembro",
   "antecedencia": "3 dias",
-  "ultimo_dia_entrega": "24",
+  "ultimo_dia_entrega": "22",
   "minimo": "R$ 450",
   "a_partir": "R$ 450",
-  "linha_avulsos": "Pratos principais a partir de R$ 450; acompanhamentos à parte",
+  "linha_avulsos": "Pratos principais a partir de R$ 450; o acompanhamento já vem no prato",
   "outras_categorias": "Acompanhamentos no link da bio.",
   "ano": "2026",
   "instagram": "@adgastronomiabelem",
@@ -90,7 +88,7 @@ window.CARDAPIO = {
     {
      "id": "lasanha-a-bolonhesa",
      "n": "Lasanha à bolonhesa",
-     "d": "Massa fresca em camadas com carne moída ao molho de tomate caseiro, queijo e presunto. Acompanha arroz branco ou à grega, à sua escolha.",
+     "d": "Massa fresca em camadas com carne moída ao molho de tomate caseiro, queijo e presunto.",
      "s": "serve 8 a 10 pessoas",
      "p": 550
     },
