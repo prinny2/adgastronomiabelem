@@ -162,6 +162,7 @@ footer a{color:var(--vinho)}
         nome: String(o.n || "").slice(0, 40),
         etapa: Number.isInteger(o.e) && o.e >= -1 && o.e <= 5 ? o.e : 0,
         retirada: o.m === "r",
+        saiu: o.m === "s",
         pg: ["a", "s", "p", "q"].indexOf(o.pg) >= 0 ? o.pg : "a",
         itens: Array.isArray(o.i) ? o.i.filter(function (x) { return Array.isArray(x) && typeof x[0] === "string"; })
                  .slice(0, 20).map(function (x) { return { prato: x[0].slice(0, 60), qtd: Math.max(1, parseInt(x[1], 10) || 1) }; }) : [],
@@ -193,6 +194,7 @@ footer a{color:var(--vinho)}
     ["Valor confirmado", "Data e valor combinados pelo WhatsApp."],
     ["Data garantida", "Sinal conferido no banco. A data é sua!"],
     ["Em preparo", "Feito à mão, como servimos à nossa família."],
+    p.saiu ? ["Saiu para entrega", "Está a caminho da sua mesa."] :
     p.retirada ? ["Pronto para retirada", "Tudo pronto e embalado com carinho, esperando por você."]
                : ["Pronto para entrega", "Tudo pronto e embalado com carinho para chegar à sua mesa."],
     ["Entregue", "Bom apetite e feliz Natal! 🎄"]

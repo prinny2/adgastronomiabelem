@@ -102,6 +102,19 @@ const primeiro=p=>(p.nome||"").split(" ")[0];
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const minData=()=>{const h=hojeISO();return h>"2026-12-01"?(h<"2026-12-22"?h:"2026-12-22"):"2026-12-01"};
 
+/* Link de acompanhamento (página /pedido/). Os dados vão no #hash, que não é enviado a nenhum servidor:
+   só primeiro nome, etapa, pratos, dia e período; telefone, bairro e observações nunca vão; valores só se marcar.
+   É uma foto do momento: quando o pedido avança, mande o link de novo. */
+function etapaAcomp(p){const m={novo:0,conversa:0,orcamento:p.valorFinal>0?1:0,sinal:2,preparo:3,saiu:4,entregue:5,perdido:-1}[p.etapa];return m===undefined?0:m}
+function b64url(o){const b=new TextEncoder().encode(JSON.stringify(o));let t="";b.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function linkAcomp(p,valores){
+  const d={v:1,c:String(p.id||"").replace(/\D/g,"").slice(-4)||"0",n:primeiro(p).slice(0,40),e:etapaAcomp(p),pg:PAG[p.pag]?p.pag:"a",m:p.etapa==="saiu"?"s":"e",
+    i:p.itens.map(([n,q])=>[String(n),+q||1]),d:p.data||"",p:p.periodo||"",u:p.atualizado||new Date(p.criado||Date.now()).toISOString()};
+  if(valores&&p.valorFinal>0){d.t=Math.round(p.valorFinal);d.s=sinal(p)}
+  return new URL("../pedido/",location.href).href+"#d="+b64url(d);
+}
+function msgAcomp(p,link){return `Oi, ${primeiro(p)}! Aqui é a Adriana, da AD Gastronomia 💛\nPreparei um link para você acompanhar o seu pedido (nº ${String(p.id||"").replace(/\D/g,"").slice(-4)}):\n${link}\nEle mostra a situação de agora. Quando o pedido avançar, eu te mando o link atualizado. Se quiser mudar algo, é só me responder por aqui.`}
+
 function mensagem(p){
   const it=resumo(p)||"a sua ceia", d=p.data?dia(p.data):"a data combinada", per=({"Almoço":"no almoço","Tarde":"à tarde","Noite":"à noite"})[p.periodo]||"";
   if(p.etapa==="entregue")return `Oi, ${primeiro(p)}! Espero que a ceia tenha sido linda 💛 Se puder, me manda uma fotinho da mesa e conta o que achou? Ajuda muito o nosso trabalho. Obrigada pela confiança! Adriana · AD Gastronomia`;
@@ -171,10 +184,16 @@ V.pedido=id=>{
   ${pag}
   <a class="btn" href="${zap(p.zap,mensagem(p))}">💬 ${p.zap?"Mandar mensagem para "+esc(primeiro(p)):"Mandar mensagem no WhatsApp"}</a>
   <button class="btn sec" id="copiar">📋 Copiar mensagem</button>
+  ${p.etapa!=="perdido"?`<div class="card"><h2>🔗 Link de acompanhamento</h2><div class="mut" style="font-size:15px">A cliente vê a etapa, os pratos e a data. O link não se atualiza sozinho: quando o pedido avançar, mande de novo. Telefone e endereço não vão no link.</div>
+  ${p.valorFinal>0?`<label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" id="acvalores" style="width:auto"> Mostrar o valor e o sinal no link</label>`:""}
+  <a class="btn" id="acmandar" href="${zap(p.zap,msgAcomp(p,linkAcomp(p,false)))}">🔗 Mandar link de acompanhamento</a><button class="btn sec" id="accopiar">📋 Copiar link</button></div>`:""}
   <button class="btn sec" onclick="location.hash='form/${p.id}'">✏️ Editar pedido</button>
   <button class="link" id="apagar">Apagar pedido</button>`,
   depois(){
-    const at=()=>{salvar();render()};
+    const at=()=>{p.atualizado=new Date().toISOString();salvar();render()};
+    const acv=()=>!!($("#acvalores")&&$("#acvalores").checked);
+    $("#acvalores")&&($("#acvalores").onchange=()=>{$("#acmandar").href=zap(p.zap,msgAcomp(p,linkAcomp(p,acv())))});
+    $("#accopiar")&&($("#accopiar").onclick=()=>{navigator.clipboard?.writeText(linkAcomp(p,acv())).then(()=>aviso("Link copiado 🔗"),()=>aviso("Não deu para copiar"))});
     $("#avancar")&&($("#avancar").onclick=()=>{if(prox[0]==="sinal"&&p.pag==="a")return confirmar(`O sinal de ${reais(sinal(p))} já está no seu banco?`,()=>{p.pag="s";p.etapa="sinal";at();aviso("Sinal confirmado! Data garantida 🎉")});p.etapa=prox[0];at();aviso("Agora: "+prox[2])});
     $("#bvf")&&($("#bvf").onclick=()=>{const v=parseInt($("#vf").value.replace(/\D/g,""),10);if(!v)return aviso("Escreva o valor final");p.valorFinal=v;p.editVal=false;at();aviso("Valor final: "+reais(v))});
     $("#mudarvf")&&($("#mudarvf").onclick=()=>{p.editVal=true;render()});
