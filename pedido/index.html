@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Acompanhe seu pedido · AD Gastronomia</title>
+<meta name="theme-color" content="#570F1C">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#570F1C;--vinho2:#3A0A13;--ouro:#C9A66B;--creme:#F4ECE0;--papel:#FBF7F0;--tinta:#2A1418;--linha:rgba(87,15,28,.14);--verde:#2E7D4F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.5 Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
+.topo{background:linear-gradient(160deg,var(--vinho),var(--vinho2));color:var(--creme);text-align:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 34px}
+.topo img{width:64px;height:64px;border-radius:50%;display:block;margin:0 auto 10px}
+.marca{font:600 30px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.5px}
+.por{font:italic 500 18px "Cormorant Garamond",Georgia,serif;color:var(--ouro)}
+main{max-width:560px;margin:-18px auto 0;padding:0 16px calc(120px + env(safe-area-inset-bottom,0px))}
+.card{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 6px 22px rgba(87,15,28,.06)}
+h1{font:600 27px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--vinho);margin-bottom:4px}
+h2{font:600 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);margin-bottom:12px}
+.sub{color:#6b5458;font-size:15px}
+ol.passos{list-style:none;position:relative}
+ol.passos li{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+ol.passos li:last-child{padding-bottom:0}
+ol.passos li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--linha)}
+ol.passos li:last-child::before{display:none}
+.bola{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--creme);color:#9c8a8d;border:2px solid var(--linha);position:relative;z-index:1}
+li.feito .bola{background:var(--vinho);border-color:var(--vinho);color:var(--creme)}
+li.agora .bola{background:var(--ouro);border-color:var(--ouro);color:var(--vinho2);box-shadow:0 0 0 6px rgba(201,166,107,.25)}
+li.feito::before{background:var(--vinho)}
+.ptit{font-weight:500;line-height:1.3;padding-top:4px}
+li:not(.feito):not(.agora) .ptit{color:#9c8a8d}
+.pdesc{font-size:14px;color:#6b5458;margin-top:2px}
+.itens{list-style:none}
+.itens li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--linha)}
+.itens li:last-child{border-bottom:0}
+.info{display:grid;gap:6px;margin-top:12px;font-size:15px}
+.pag{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--creme);font-weight:500}
+.pag.ok{background:#E6F2EA;color:var(--verde)}
+.valores{margin-top:12px;display:grid;gap:6px;font-size:15px}
+.valores div{display:flex;justify-content:space-between}
+.valores .total{font-weight:500;border-top:1px solid var(--linha);padding-top:8px}
+.nota{font-size:13px;color:#7d6a6d;margin-top:10px}
+.acoes{position:fixed;z-index:10;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--papel) 30%);padding:18px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.acoes .in{max-width:560px;margin:0 auto;display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:16px;font:500 17px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn.prim{background:var(--vinho);color:var(--creme)}
+.btn.sec{background:#fff;color:var(--vinho);border:1.5px solid var(--vinho)}
+.btn:active{transform:scale(.98)}
+.alt{display:none}
+.alt.aberto{display:block}
+.alt label{display:block;font-weight:500;margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:9px 14px;font:400 15px Jost,sans-serif;color:var(--tinta);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--vinho);border-color:var(--vinho);color:var(--creme)}
+textarea{width:100%;min-height:88px;border:1.5px solid var(--linha);border-radius:14px;padding:12px;font:400 16px Jost,sans-serif;color:var(--tinta);background:#fff;resize:vertical}
+textarea:focus,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.foto{font-size:14px;color:#6b5458;display:flex;gap:10px;align-items:flex-start}
+.foto b{color:var(--vinho);font-weight:500}
+.combina{font-size:14px;margin-top:10px;color:#6b5458}
+.prazo{font-size:14px;padding:10px 12px;border-radius:12px;background:#FFF5E5;color:#7a5418;margin-top:10px}
+.vazio{text-align:center;padding:30px 20px}
+.vazio p{margin-top:8px}
+footer{text-align:center;font-size:13px;color:#8d7a7d;margin-top:18px}
+footer a{color:var(--vinho)}
+@media (min-width:700px){main{margin-top:-24px}.topo{padding-bottom:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="../assets/favicon.png" alt="" width="64" height="64">
+  <div class="marca">AD Gastronomia</div>
+  <div class="por">por Adriana</div>
+</header>
+
+<main id="app">
+  <section class="card vazio" id="semDados" hidden>
+    <h1>Acompanhe seu pedido</h1>
+    <p class="sub">Este link está incompleto. Peça o link do seu pedido pelo WhatsApp que a Adriana manda na hora.</p>
+  </section>
+
+  <div id="comDados" hidden>
+    <section class="card">
+      <h1 id="ola">Olá!</h1>
+      <p class="sub" id="resumoTopo"></p>
+    </section>
+
+    <section class="card foto" id="foto" aria-live="polite">
+      <span aria-hidden="true">🕰️</span>
+      <p><b id="fotoQuando">Situação enviada pela Adriana.</b><br>Esta página mostra o pedido como estava nesse momento e não se atualiza sozinha. Quando ele avançar, a Adriana te manda o link novo pelo WhatsApp.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-passos">
+      <h2 id="t-passos">Andamento</h2>
+      <ol class="passos" id="passos"></ol>
+    </section>
+
+    <section class="card" aria-labelledby="t-itens">
+      <h2 id="t-itens">Seu pedido</h2>
+      <ul class="itens" id="itens"></ul>
+      <div class="info" id="info"></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-pag" id="cardPag">
+      <h2 id="t-pag">Pagamento</h2>
+      <div class="pag" id="pag"></div>
+      <div class="valores" id="valores"></div>
+      <p class="nota">Pix ou cartão por link, combinado com a Adriana pelo WhatsApp. Depois que ela confere no banco, a confirmação aparece no próximo link que ela te mandar.</p>
+    </section>
+
+    <section class="card alt" id="alt" aria-labelledby="t-alt">
+      <h2 id="t-alt">O que você quer mudar?</h2>
+      <div class="chips" id="chips"></div>
+      <label for="detalhe">Conte pra gente (opcional)</label>
+      <textarea id="detalhe" placeholder="Ex.: trocar a lasanha branca pela à bolonhesa"></textarea>
+      <div class="prazo" id="prazo"></div>
+      <p class="combina">Seu pedido não muda sozinho: a Adriana lê o seu recado, confere se dá certo e confirma com você no WhatsApp. Só depois disso a alteração vale.</p>
+    </section>
+
+    <footer>
+      <a href="https://adgastronomia.com.br/">adgastronomia.com.br</a>
+    </footer>
+  </div>
+</main>
+
+<nav class="acoes" id="acoes" hidden>
+  <div class="in">
+    <button class="btn sec" id="btnAlt" type="button">✏️ Quero alterar algo</button>
+    <a class="btn prim" id="btnZap" href="https://wa.me/5591991134515" rel="noopener">💬 Falar com a Adriana</a>
+  </div>
+</nav>
+
+<script src="../cardapio.js"></script>
+<script>
+(function () {
+  "use strict";
+  var cfg = window.CARDAPIO && window.CARDAPIO.config;
+  var ZAP = cfg && /^\d{12,13}$/.test(cfg.whatsapp) ? cfg.whatsapp : "5591991134515";
+  var $ = function (id) { return document.getElementById(id); };
+  var reais = function (n) { return "R$ " + Math.round(n).toLocaleString("pt-BR"); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function ler() {
+    var m = /[#&]d=([A-Za-z0-9_-]+)/.exec(location.hash);
+    if (!m) return null;
+    try {
+      var b = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b.length % 4) b += "=";
+      var bin = atob(b), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var o = JSON.parse(new TextDecoder().decode(bytes));
+      if (!o || typeof o !== "object") return null;
+      return {
+        codigo: /^\d{1,6}$/.test(String(o.c || "")) ? String(o.c) : "",
+        nome: String(o.n || "").slice(0, 40),
+        etapa: Number.isInteger(o.e) && o.e >= -1 && o.e <= 5 ? o.e : 0,
+        retirada: o.m === "r",
+        pg: ["a", "s", "p", "q"].indexOf(o.pg) >= 0 ? o.pg : "a",
+        itens: Array.isArray(o.i) ? o.i.filter(function (x) { return Array.isArray(x) && typeof x[0] === "string"; })
+                 .slice(0, 20).map(function (x) { return { prato: x[0].slice(0, 60), qtd: Math.max(1, parseInt(x[1], 10) || 1) }; }) : [],
+        data: /^\d{4}-\d{2}-\d{2}$/.test(o.d || "") ? o.d : null,
+        periodo: String(o.p || "").slice(0, 20),
+        total: Number(o.t) > 0 ? Number(o.t) : 0,
+        sinal: Number(o.s) > 0 ? Number(o.s) : 0,
+        atualizado: o.u ? new Date(o.u) : null
+      };
+    } catch (e) { return null; }
+  }
+
+  var p = ler();
+  if (!p) { $("semDados").hidden = false; return; }
+  $("comDados").hidden = false; $("acoes").hidden = false;
+  $("btnZap").href = "https://wa.me/" + ZAP;
+
+  var dataEntrega = p.data ? new Date(p.data + "T12:00:00-03:00") : null;
+  var dataTxt = dataEntrega ? dataEntrega.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Belem" }) : null;
+
+  $("ola").textContent = p.nome ? "Olá, " + p.nome + "! 💛" : "Olá! 💛";
+  if (p.codigo) document.title = "Pedido nº " + p.codigo + " · AD Gastronomia";
+  $("resumoTopo").textContent = p.etapa < 0
+    ? "Este pedido foi encerrado. Se quiser retomar, é só chamar a Adriana."
+    : (dataTxt ? "Sua ceia está marcada para " + dataTxt + (p.periodo ? " (" + p.periodo.toLowerCase() + ")" : "") + "." : "Assim que a data for combinada, ela aparece aqui.");
+
+  var PASSOS = [
+    ["Pedido recebido", "A Adriana já está com o seu pedido."],
+    ["Valor confirmado", "Data e valor combinados pelo WhatsApp."],
+    ["Data garantida", "Sinal conferido no banco. A data é sua!"],
+    ["Em preparo", "Feito à mão, como servimos à nossa família."],
+    p.retirada ? ["Pronto para retirada", "Tudo pronto e embalado com carinho, esperando por você."]
+               : ["Pronto para entrega", "Tudo pronto e embalado com carinho para chegar à sua mesa."],
+    ["Entregue", "Bom apetite e feliz Natal! 🎄"]
+  ];
+  var ol = $("passos");
+  PASSOS.forEach(function (ps, i) {
+    var li = el("li", i < p.etapa ? "feito" : (i === p.etapa ? "agora" : ""));
+    li.appendChild(el("span", "bola", i < p.etapa || (i === 5 && p.etapa === 5) ? "✓" : String(i + 1)));
+    var t = el("div"); t.appendChild(el("div", "ptit", ps[0]));
+    if (i === p.etapa || (i === 0 && p.etapa > 0)) t.appendChild(el("div", "pdesc", ps[1]));
+    li.appendChild(t);
+    if (i === p.etapa) li.setAttribute("aria-current", "step");
+    ol.appendChild(li);
+  });
+  if (p.etapa < 0) ol.parentNode.hidden = true;
+
+  var ul = $("itens");
+  if (p.itens.length) p.itens.forEach(function (it) {
+    var li = el("li"); li.appendChild(el("span", null, it.prato)); li.appendChild(el("strong", null, it.qtd + "×")); ul.appendChild(li);
+  }); else ul.appendChild(el("li", null, "Os pratos aparecem aqui assim que forem combinados."));
+  var info = $("info");
+  if (dataTxt) info.appendChild(el("div", null, "📅 " + dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1) + (p.periodo ? " · " + p.periodo : "")));
+  info.appendChild(el("div", null, "🍽️ Cada travessa serve 8 a 10 pessoas e chega pronta para servir."));
+
+  var saldo = Math.max(0, p.total - p.sinal);
+  var PG = {
+    a: ["⏳ Aguardando o sinal" + (p.sinal ? " de " + reais(p.sinal) : ""), false],
+    s: ["✅ Sinal confirmado · data garantida", true],
+    p: ["🔔 Falta o saldo" + (saldo ? " de " + reais(saldo) : "") + " até a entrega", false],
+    q: ["💚 Pedido quitado. Obrigada!", true]
+  }[p.pg];
+  $("pag").textContent = PG[0]; if (PG[1]) $("pag").classList.add("ok");
+  if (p.total > 0) {
+    var v = $("valores");
+    [["Sinal (50%)", reais(p.sinal), p.pg !== "a" ? " ✓" : ""], ["Saldo (50%)", reais(saldo), p.pg === "q" ? " ✓" : ""], ["Total", reais(p.total), ""]]
+      .forEach(function (r, i) { var d = el("div", i === 2 ? "total" : ""); d.appendChild(el("span", null, r[0])); d.appendChild(el("span", null, r[1] + r[2])); v.appendChild(d); });
+  } else $("cardPag").hidden = p.pg === "a";
+
+  // Alterações: até 72 horas antes da entrega (regra do site).
+  var podeAlterar = true, prazoTxt = "Alterações são aceitas até 72 horas antes da entrega, conforme disponibilidade.";
+  if (dataEntrega) {
+    var limite = new Date(dataEntrega.getTime() - 72 * 3600e3 - 12 * 3600e3); // início do dia, menos 72h
+    if (Date.now() > limite.getTime()) { podeAlterar = false; prazoTxt = "Faltam menos de 72 horas para a entrega: os ingredientes já estão comprados. Ainda assim, fale com a Adriana que ela vê o que dá pra fazer."; }
+    else prazoTxt += " Para o seu pedido, até " + limite.toLocaleDateString("pt-BR", { day: "numeric", month: "long", timeZone: "America/Belem" }) + ".";
+  }
+  $("prazo").textContent = prazoTxt;
+  var escolhas = [];
+  ["Trocar um prato", "Mudar a quantidade", "Mudar a data", "Mudar o horário", "Mudar o endereço", "Outra coisa"].forEach(function (c) {
+    var b = el("button", "chip", c); b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
+      escolhas = on ? escolhas.concat(c) : escolhas.filter(function (x) { return x !== c; }); montarZap();
+    });
+    $("chips").appendChild(b);
+  });
+  $("detalhe").addEventListener("input", montarZap);
+
+  var modoAlt = false;
+  function resumo() {
+    var r = p.itens.map(function (it) { return it.qtd + "× " + it.prato; }).join(", ");
+    return (p.codigo ? "nº " + p.codigo + ": " : "") + (r || "meu pedido") + (p.data ? " para " + p.data.split("-").reverse().slice(0, 2).join("/") : "");
+  }
+  function montarZap() {
+    var txt;
+    if (modoAlt) {
+      txt = "Oi, Adriana! Aqui é " + (p.nome || "do pedido") + ". Queria alterar o meu pedido (" + resumo() + ")."
+        + (escolhas.length ? "\nO que mudar: " + escolhas.join(", ") + "." : "")
+        + ($("detalhe").value.trim() ? "\nDetalhe: " + $("detalhe").value.trim().slice(0, 500) : "");
+    } else {
+      txt = "Oi, Adriana! Aqui é " + (p.nome || "do pedido") + ", sobre o meu pedido (" + resumo() + ").";
+    }
+    $("btnZap").href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(txt);
+  }
+  $("btnAlt").addEventListener("click", function () {
+    modoAlt = !modoAlt;
+    $("alt").classList.toggle("aberto", modoAlt);
+    $("btnAlt").textContent = modoAlt ? "Fechar" : "✏️ Quero alterar algo";
+    $("btnZap").textContent = modoAlt ? "💬 Mandar pedido de alteração" : "💬 Falar com a Adriana";
+    montarZap();
+    if (modoAlt) $("alt").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if (p.etapa < 0 || p.etapa >= 4) $("btnAlt").hidden = true;
+  if (!podeAlterar) $("btnAlt").textContent = "✏️ Pedir uma alteração";
+  montarZap();
+
+  if (p.atualizado && !isNaN(p.atualizado)) $("fotoQuando").textContent = "Situação de " + p.atualizado.toLocaleString("pt-BR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "America/Belem" }) + ", enviada pela Adriana.";
+})();
+</script>
+</body>
+</html>
