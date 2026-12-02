@@ -335,7 +335,7 @@ footer a:hover{color:var(--gold)}
    <details><summary>Quais bairros vocês atendem?</summary><p>Entregamos em Belém e em parte de Ananindeua. A taxa de entrega é informada na confirmação, conforme o bairro.</p></details>
    <details><summary>Como funciona o pagamento?</summary><p>50% de sinal via Pix para reservar a data e o restante até a entrega, por Pix ou cartão.</p></details>
    <details><summary>Posso retirar em vez de receber em casa?</summary><p>Pode. No pedido, escolha <b>Retirada</b>: combinamos o local e o horário pelo WhatsApp.</p></details>
-   <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 350</span> por pedido.</p></details>
+   <details><summary>Existe pedido mínimo?</summary><p>Sim, <span data-c="minimo">R$ 450</span> por pedido.</p></details>
    <details><summary>Os pratos já vêm com acompanhamento?</summary><p>Alguns, sim. O acompanhamento aparece no cardápio, na linha <b>Já vem com</b>: farofa no caranguejo, penne no camarão e arroz à grega ou branco no filé, sem custo extra. As lasanhas (à bolonhesa e branca) e o bacalhau à Gomes de Sá vêm sem acompanhamento.</p></details>
    <details><summary>Quantas pessoas cada prato serve?</summary><p>Você escolhe no cardápio, de 8 a 16 pessoas. O preço do cardápio vale para 8 a 10 pessoas (uma travessa); acima disso, ele acompanha o número de pessoas. Para mais de 16, fale com a Adriana pelo WhatsApp.</p></details>
    <details><summary>Posso adaptar para restrições alimentares?</summary><p>Alguns pratos podem ser feitos sem glúten ou sem lactose. Avise no pedido e confirmamos o que é possível.</p></details>
@@ -396,7 +396,7 @@ const WHATSAPP = CFG.whatsapp || '5591900000000';
 const WHATS_TXT = TX.whatsapp || '(91) 90000-0000';
 const ZAP_OK = !!WHATSAPP && WHATSAPP !== '5591900000000'; // número de exemplo = encomendas ainda fechadas
 const NATAL = new Date(CFG.ceia || '2026-12-24T20:00:00-03:00');
-const MINIMO = CFG.minimo ?? 350;
+const MINIMO = CFG.minimo ?? 450;
 /* Acompanhamentos não são vendidos à parte: cada prato já vem com o seu, na linha "Já vem com" (decisão do Vinícius, 01/12).
    A categoria continua em cardapio.js para as contas e as ceias; o site não a mostra. */
 const MENU = (C.menu || []).filter(c => c.cat !== 'Acompanhamentos');
