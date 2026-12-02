@@ -54,8 +54,8 @@ window.CARDAPIO = {
   "ultimo_dia_entrega": "22",
   "minimo": "R$ 450",
   "a_partir": "R$ 450",
-  "linha_avulsos": "Pratos principais a partir de R$ 450; o acompanhamento já vem no prato",
-  "outras_categorias": "Acompanhamentos no link da bio.",
+  "linha_avulsos": "Pratos principais a partir de R$ 450",
+  "outras_categorias": "Valores de referência; a Adriana confirma tudo com você.",
   "ano": "2026",
   "instagram": "@adgastronomiabelem",
   "whatsapp": "(91) 99113-4515"
