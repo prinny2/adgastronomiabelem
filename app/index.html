@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Painel da AD</title>
 <meta name="theme-color" content="#570F1C">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Painel da AD">
@@ -14,53 +15,73 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-180.png">
 <style>
-:root{--vinho:#570F1C;--vinho2:#3A0A13;--ouro:#C9A66B;--creme:#F4ECE0;--papel:#FBF7F0;--tinta:#2A1418;--mut:#6b5458;--linha:rgba(87,15,28,.14);--verde:#1f7a47;--vermelho:#b3261e}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--papel);color:var(--tinta);font:18px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
-header{background:linear-gradient(160deg,var(--vinho),var(--vinho2));color:var(--creme);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-header button{background:none;border:0;color:var(--creme);font-size:28px;width:44px;height:44px;border-radius:12px}
-header h1{font:600 22px/1.1 Georgia,serif;flex:1}
-main{max-width:620px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom,0px))}
-.hero{text-align:center;padding:10px 0 6px}
-.hero .m{font:600 34px/1.1 Georgia,serif;color:var(--vinho)}
-.hero .p{font:italic 20px Georgia,serif;color:var(--ouro)}
-.hero .s{font-size:22px;font-weight:500;margin-top:10px}
-.card{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(87,15,28,.05)}
-.big{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:linear-gradient(140deg,var(--vinho),var(--vinho2));color:var(--creme);border:0;border-radius:24px;padding:20px;margin-bottom:14px;font:inherit;min-height:110px}
-.big .e{font-size:46px}.big b{display:block;font-size:26px}.big span{opacity:.9;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;background:var(--creme);border:1px solid rgba(201,166,107,.5);border-radius:20px;font:500 17px/1.2 inherit;color:var(--tinta);text-decoration:none;text-align:center;padding:10px}
-.tile .e{font-size:38px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:16px;border:0;background:var(--vinho);color:var(--creme);font:600 18px inherit;margin-top:10px;text-decoration:none;padding:8px 14px;text-align:center}
-.btn.sec{background:#fff;color:var(--vinho);border:1.5px solid var(--vinho)}
-.btn:disabled{opacity:.4}
-.btn:active,.big:active,.tile:active{transform:scale(.98)}
-.link{background:none;border:0;color:var(--vermelho);font:inherit;padding:14px;width:100%}
-h2{font:600 24px Georgia,serif;color:var(--vinho);margin-bottom:6px}
+/* AD · Painel da Adriana. Mobile-first: papel claro, vinho para ação, ouro escuro para detalhe.
+   Alvos de toque >= 44px, texto >= 16px (o iPhone não dá zoom ao focar), overlay só quando aberto. */
+:root{color-scheme:light;--vinho:#570F1C;--vinho2:#3A0A13;--ouro:#C9A66B;--ouroT:#7E5F27;--creme:#F4ECE0;--papel:#FBF7F0;--tinta:#241014;--mut:#5E474B;--linha:rgba(87,15,28,.16);--verde:#1a6b3e;--vermelho:#a3221b}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:rgba(87,15,28,.12)}
+html{-webkit-text-size-adjust:100%;background:var(--papel)}
+body{background:var(--papel);color:var(--tinta);font:18px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+button,a,input,select,textarea,label{font-family:inherit;touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+header{background:linear-gradient(160deg,var(--vinho),var(--vinho2));color:var(--creme);padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:5;min-height:60px}
+header button{background:rgba(255,255,255,.1);border:0;color:var(--creme);font-size:30px;line-height:1;width:48px;height:48px;border-radius:14px;flex:none}
+header button:active{background:rgba(255,255,255,.22)}
+header h1{font:600 22px/1.15 Georgia,"Times New Roman",serif;flex:1;padding-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:620px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.hero{text-align:center;padding:6px 0 14px}
+.hero .m{font:600 32px/1.1 Georgia,serif;color:var(--vinho);letter-spacing:-.01em}
+.hero .p{font:italic 19px/1.3 Georgia,serif;color:var(--ouroT);margin-top:2px}
+.hero .s{font-size:21px;font-weight:600;margin-top:12px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px 16px;margin-bottom:14px}
+a.card{display:block;text-decoration:none;color:inherit}
+a.card:active{background:#fdf8f1;border-color:var(--ouro)}
+.agora{border-left:5px solid var(--ouro)}
+.agora .k{font-size:15px;font-weight:700;color:var(--ouroT)}
+.big{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:linear-gradient(140deg,var(--vinho),var(--vinho2));color:var(--creme);border:0;border-radius:22px;padding:18px 20px;margin-bottom:12px;font:inherit;min-height:104px;box-shadow:0 6px 18px rgba(58,10,19,.18)}
+.big .e{font-size:42px;line-height:1}.big b{display:block;font:600 25px/1.15 Georgia,serif}.big span span{display:block;color:#EBDDC7;font-size:16px;margin-top:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;background:var(--creme);border:1px solid rgba(201,166,107,.6);border-radius:18px;font-size:17px;font-weight:600;line-height:1.2;color:var(--tinta);text-decoration:none;text-align:center;padding:12px 8px}
+.tile .e{font-size:34px;line-height:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:16px;border:0;background:var(--vinho);color:#fff;font-size:18px;font-weight:600;line-height:1.25;margin-top:10px;text-decoration:none;padding:10px 16px;text-align:center}
+.btn.sec{background:#fff;color:var(--vinho);border:2px solid var(--vinho)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn:active,.big:active,.tile:active,.seg button:active,.qty button:active{transform:scale(.97);filter:brightness(.93)}
+.ajustes{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:10px;color:var(--mut);font-size:17px;text-decoration:none;border:1px dashed var(--linha);border-radius:14px}
+.link{display:block;background:none;border:0;color:var(--vermelho);font-size:17px;font-weight:600;min-height:52px;padding:12px;width:100%;text-decoration:underline;text-underline-offset:3px}
+.link.vinho{color:var(--vinho);text-align:left;padding:10px 0}
+h2{font:600 23px/1.2 Georgia,serif;color:var(--vinho);margin-bottom:6px}
 .mut{color:var(--mut);font-size:16px}
-.tag{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--creme);font-size:14px;font-weight:600;white-space:nowrap}
-.tag.ok{background:#e3f2e8;color:var(--verde)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.next{color:var(--vinho);font-size:16px;margin-top:6px}
-label{display:block;font-weight:600;margin:14px 0 6px;font-size:17px}
-input,select,textarea{width:100%;font:18px inherit;padding:12px;border:1.5px solid var(--linha);border-radius:14px;background:#fff;color:var(--tinta)}
-textarea{min-height:90px}
-.step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--linha)}
-.step .n{flex:1}.step .n small{display:block;color:var(--mut);font-size:14px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--vinho);background:#fff;color:var(--vinho);font-size:24px}
-.qty b{min-width:24px;text-align:center}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;font:500 16px inherit;color:var(--tinta);padding:6px 10px}
-.seg button.on{background:var(--vinho);border-color:var(--vinho);color:var(--creme)}
+.tag{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--creme);color:var(--tinta);font-size:15px;font-weight:600;white-space:nowrap}
+.tag.ok{background:#e1f1e7;color:var(--verde)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.next{color:var(--vinho);font-size:16px;margin-top:6px;font-weight:500}
+label{display:block;font-weight:600;margin:16px 0 6px;font-size:17px}
+input,select,textarea{display:block;width:100%;font-size:18px;line-height:1.3;min-height:52px;padding:12px 14px;border:1.5px solid rgba(87,15,28,.28);border-radius:14px;background:#fff;color:var(--tinta);-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--vinho);outline:3px solid rgba(201,166,107,.45);outline-offset:0}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23570F1C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px}
+input[type=date]{min-height:52px}
+textarea{min-height:96px}
+.check{display:flex;gap:12px;align-items:center;font-weight:500;min-height:52px;margin:12px 0 0}
+.check input{width:26px;height:26px;min-height:0;flex:none;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--vinho)}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--linha)}
+.step .n{flex:1;min-width:0;font-weight:500}.step .n small{display:block;color:var(--mut);font-size:15px;font-weight:400}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:48px;height:48px;border-radius:50%;border:2px solid var(--vinho);background:#fff;color:var(--vinho);font-size:26px;line-height:1}
+.qty b{min-width:28px;text-align:center;font-size:20px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-height:52px;border-radius:14px;border:1.5px solid rgba(87,15,28,.28);background:#fff;font-size:17px;font-weight:500;color:var(--tinta);padding:8px 12px}
+.seg button.on{background:var(--vinho);border-color:var(--vinho);color:#fff;font-weight:600}
 .total{font-size:22px;font-weight:700}
-.warn{background:#fff5e5;color:#7a5418;border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+.warn{background:#fff3df;color:#6b4710;border-radius:12px;padding:12px 14px;font-size:16px;margin-top:10px}
+.warn a{color:inherit;font-weight:700;display:inline-block;padding:12px 4px;margin:-12px -4px}
 .fotos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .fotos img{width:84px;height:84px;object-fit:cover;border-radius:12px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-size:16px;z-index:9;max-width:90vw;text-align:center}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:8}
-.modal .card{width:100%;max-width:620px;margin:0;border-radius:24px 24px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinta);color:#fff;padding:14px 20px;border-radius:999px;font-size:17px;z-index:9;max-width:90vw;text-align:center;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;background:rgba(36,16,20,.5);display:flex;align-items:flex-end;justify-content:center;z-index:8}
+.modal .card{width:100%;max-width:620px;margin:0;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.big:active,.tile:active{transform:none}}
 </style>
 </head>
 <body>
@@ -131,10 +152,20 @@ function msgSaldo(p){const c=S.cfg;return `Oi, ${primeiro(p)}! 💛 Seu pedido e
 
 const V={};
 function ir(h){location.hash=h}
+let rotaAtual="";
 function render(){
-  const [r,id]=(location.hash.slice(1)||"inicio").split("/");
+  const rota=location.hash.slice(1)||"inicio", [r,id]=rota.split("/"), y=rota===rotaAtual?scrollY:0;
   const v=V[r]||V.inicio; const t=v(id); $("#titulo").textContent=t.titulo; $("#voltar").hidden=r==="inicio";
-  $("#app").innerHTML=t.html; t.depois&&t.depois(); window.scrollTo(0,0);
+  fecharModal(); $("#app").innerHTML=t.html; t.depois&&t.depois(); rotaAtual=rota; window.scrollTo(0,y);
+}
+/* Copiar funciona mesmo sem navigator.clipboard (app aberto pela tela de início, http, navegador antigo). */
+function copiar(txt,ok){
+  const t=document.createElement("textarea");t.value=txt;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,txt.length);
+  let k=false;try{k=document.execCommand("copy")}catch(e){}t.remove();
+  if(k)return aviso(ok);
+  const nao=()=>aviso("Não deu para copiar. Use o botão do WhatsApp.");
+  try{if(navigator.clipboard){let feito=false;const tm=setTimeout(()=>{if(!feito)nao()},1500);navigator.clipboard.writeText(txt).then(()=>{feito=true;clearTimeout(tm);aviso(ok)},()=>{feito=true;clearTimeout(tm);nao()});return}}catch(e){}
+  nao();
 }
 $("#voltar").onclick=()=>history.length>1?history.back():ir("inicio");
 addEventListener("hashchange",render);
@@ -145,18 +176,18 @@ V.inicio=()=>{
   const faltam=PERG.filter(q=>!respondida(q[0])).length;
   const prox=S.pedidos.filter(p=>["orcamento","conversa","novo"].includes(p.etapa))[0];
   return {titulo:"Painel da AD",html:`<div class="hero"><div class="m">AD Gastronomia</div><div class="p">por Adriana</div><div class="s">${sau}</div></div>
-  ${prox?`<a class="card" style="display:block;text-decoration:none;color:inherit" href="#pedido/${prox.id}"><div class="mut" style="font-weight:700;color:var(--ouro)">O QUE FAZER AGORA</div><div style="font-size:19px">Comece por ${esc(prox.nome)}: ${esc(etapa(prox)[3])}</div></a>`:""}
+  ${prox?`<a class="card agora" href="#pedido/${prox.id}"><div class="k">O que fazer agora</div><div style="font-size:19px;margin-top:2px">Comece por ${esc(prox.nome)}: ${esc(etapa(prox)[3])}</div></a>`:""}
   <button class="big" onclick="location.hash='pedidos'"><span class="e">📋</span><span><b>Pedidos</b><span>${S.pedidos.length?abertos+" em conversa · "+conf+" confirmado(s)":"Anotar e acompanhar"}</span></span></button>
   <button class="big" onclick="location.hash='suavez'"><span class="e">💛</span><span><b>Sua vez</b><span>${faltam?faltam+" perguntinha(s) do Vinícius":"Respostas e foto do caderno"}</span></span></button>
   <div class="grid"><a class="tile" href="#cardapio"><span class="e">🍽️</span>Cardápio e mensagens</a><a class="tile" href="https://wa.me/${ZAP_AD}"><span class="e">💬</span>WhatsApp</a><a class="tile" href="https://instagram.com/adgastronomiabelem"><span class="e">📸</span>Instagram</a><a class="tile" href="${SITE}"><span class="e">🌐</span>Nosso site</a></div>
-  <p style="text-align:center;margin-top:18px"><a href="#ajustes" class="mut">⚙️ Ajustes de pagamento</a></p>`};
+  <a href="#ajustes" class="ajustes">⚙️ Ajustes de pagamento</a>`};
 };
 
 V.pedidos=()=>{
   const ord=p=>["sinal","preparo","saiu","entregue"].includes(p.etapa)?1:p.etapa==="perdido"?2:0;
   const lista=[...S.pedidos].sort((a,b)=>ord(a)-ord(b)||(a.data||"9").localeCompare(b.data||"9"));
   return {titulo:"Pedidos",html:`<button class="btn" onclick="location.hash='form'">＋ Anotar novo pedido</button><div style="height:14px"></div>
-  ${lista.length?lista.map(p=>`<a class="card" style="display:block;text-decoration:none;color:inherit" href="#pedido/${p.id}"><div class="row"><b style="font-size:20px">${esc(p.nome)}</b><span class="tag ${ord(p)===1?"ok":""}">${etapa(p)[1]} ${etapa(p)[2]}</span></div>
+  ${lista.length?lista.map(p=>`<a class="card" href="#pedido/${p.id}"><div class="row"><b style="font-size:20px">${esc(p.nome)}</b><span class="tag ${ord(p)===1?"ok":""}">${etapa(p)[1]} ${etapa(p)[2]}</span></div>
   ${p.itens.length?`<div class="mut">${esc(resumo(p))}</div>`:""}<div class="row" style="justify-content:flex-start;gap:14px;margin-top:4px">${base(p)?`<b>${p.valorFinal>0?reais(p.valorFinal):"≈ "+reais(totalRef(p))}</b>`:""}${p.data?`<span>📅 ${dia(p.data)}</span>`:""}${p.bairro?`<span>📍 ${esc(p.bairro)}</span>`:""}</div><div class="next">👉 ${esc(etapa(p)[3])}</div></a>`).join("")
   :`<div class="card" style="text-align:center"><div style="font-size:44px">🌱</div>Nenhum pedido ainda. Quando alguém chamar no WhatsApp, toque em “Anotar novo pedido” e escreva o nome.</div>`}`};
 };
@@ -171,11 +202,11 @@ V.pedido=id=>{
     <label for="vf">Valor final (R$)</label><input id="vf" inputmode="numeric" value="${p.valorFinal||totalRef(p)||""}"><button class="btn" id="bvf">✍️ Confirmar valor final</button>`;
   }else{
     pag+=`<div class="total">Valor final: ${reais(p.valorFinal)}</div><div>Sinal (50%): <b>${reais(sinal(p))}</b> · Saldo: <b>${reais(saldo(p))}</b></div>
-    ${p.pag==="a"?`<button class="link" style="color:var(--vinho);padding:8px 0;text-align:left" id="mudarvf">Mudar o valor final</button>`:""}
+    ${p.pag==="a"?`<button class="link vinho" id="mudarvf">Mudar o valor final</button>`:""}
     <div class="seg" style="margin-top:10px"><button data-f="pix" class="${p.forma!=="cartao"?"on":""}">Pix</button><button data-f="cartao" class="${p.forma==="cartao"?"on":""}">Cartão por link</button></div>
     ${formaOK?"":`<div class="warn">${p.forma==="cartao"?"Falta pôr o link do cartão":"Falta pôr a chave Pix"} em <a href="#ajustes">Ajustes</a>.</div>`}
-    ${p.pag==="a"?`<a class="btn ${formaOK?"":"sec"}" ${formaOK?`href="${zap(p.zap,msgPagamento(p))}"`:""}>💬 Mandar resumo do pagamento</a><button class="btn sec" data-conf="s">🏦 Conferi no banco: o sinal caiu</button>`
-    :p.pag!=="q"?`<a class="btn sec" id="lembrar" ${formaOK?`href="${zap(p.zap,msgSaldo(p))}"`:""}>🔔 Lembrar o saldo de ${reais(saldo(p))}</a><button class="btn" data-conf="q">🏦 Conferi no banco: o saldo caiu</button>`
+    ${p.pag==="a"?`<a class="btn" ${formaOK?`href="${zap(p.zap,msgPagamento(p))}"`:`aria-disabled="true"`}>💬 Mandar resumo do pagamento</a><button class="btn sec" data-conf="s">🏦 Conferi no banco: o sinal caiu</button>`
+    :p.pag!=="q"?`<a class="btn sec" id="lembrar" ${formaOK?`href="${zap(p.zap,msgSaldo(p))}"`:`aria-disabled="true"`}>🔔 Lembrar o saldo de ${reais(saldo(p))}</a><button class="btn" data-conf="q">🏦 Conferi no banco: o saldo caiu</button>`
     :`<div style="color:var(--verde);font-weight:700;margin-top:8px">Tudo pago 💚</div>`}`;
   }
   pag+=`<p class="mut" style="margin-top:10px;font-size:14px">Comprovante que a cliente manda não basta: só toque em “Conferi no banco” depois de ver o dinheiro no extrato.</p></div>`;
@@ -185,7 +216,7 @@ V.pedido=id=>{
   <a class="btn" href="${zap(p.zap,mensagem(p))}">💬 ${p.zap?"Mandar mensagem para "+esc(primeiro(p)):"Mandar mensagem no WhatsApp"}</a>
   <button class="btn sec" id="copiar">📋 Copiar mensagem</button>
   ${p.etapa!=="perdido"?`<div class="card"><h2>🔗 Link de acompanhamento</h2><div class="mut" style="font-size:15px">A cliente vê a etapa, os pratos e a data. O link não se atualiza sozinho: quando o pedido avançar, mande de novo. Telefone e endereço não vão no link.</div>
-  ${p.valorFinal>0?`<label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" id="acvalores" style="width:auto"> Mostrar o valor e o sinal no link</label>`:""}
+  ${p.valorFinal>0?`<label class="check"><input type="checkbox" id="acvalores"> Mostrar o valor e o sinal no link</label>`:""}
   <a class="btn" id="acmandar" href="${zap(p.zap,msgAcomp(p,linkAcomp(p,false)))}">🔗 Mandar link de acompanhamento</a><button class="btn sec" id="accopiar">📋 Copiar link</button></div>`:""}
   <button class="btn sec" onclick="location.hash='form/${p.id}'">✏️ Editar pedido</button>
   <button class="link" id="apagar">Apagar pedido</button>`,
@@ -193,14 +224,14 @@ V.pedido=id=>{
     const at=()=>{p.atualizado=new Date().toISOString();salvar();render()};
     const acv=()=>!!($("#acvalores")&&$("#acvalores").checked);
     $("#acvalores")&&($("#acvalores").onchange=()=>{$("#acmandar").href=zap(p.zap,msgAcomp(p,linkAcomp(p,acv())))});
-    $("#accopiar")&&($("#accopiar").onclick=()=>{navigator.clipboard?.writeText(linkAcomp(p,acv())).then(()=>aviso("Link copiado 🔗"),()=>aviso("Não deu para copiar"))});
+    $("#accopiar")&&($("#accopiar").onclick=()=>copiar(linkAcomp(p,acv()),"Link copiado 🔗"));
     $("#avancar")&&($("#avancar").onclick=()=>{if(prox[0]==="sinal"&&p.pag==="a")return confirmar(`O sinal de ${reais(sinal(p))} já está no seu banco?`,()=>{p.pag="s";p.etapa="sinal";at();aviso("Sinal confirmado! Data garantida 🎉")});p.etapa=prox[0];at();aviso("Agora: "+prox[2])});
     $("#bvf")&&($("#bvf").onclick=()=>{const v=parseInt($("#vf").value.replace(/\D/g,""),10);if(!v)return aviso("Escreva o valor final");p.valorFinal=v;p.editVal=false;at();aviso("Valor final: "+reais(v))});
     $("#mudarvf")&&($("#mudarvf").onclick=()=>{p.editVal=true;render()});
     document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{p.forma=b.dataset.f;at()});
-    $("#lembrar")&&$("#lembrar").addEventListener("click",()=>{p.pag="p";salvar()});
+    formaOK&&$("#lembrar")&&$("#lembrar").addEventListener("click",()=>{p.pag="p";p.atualizado=new Date().toISOString();salvar();setTimeout(render,400)});
     document.querySelectorAll("[data-conf]").forEach(b=>b.onclick=()=>{const q=b.dataset.conf;confirmar(q==="s"?`O sinal de ${reais(sinal(p))} já está no seu banco?`:`O saldo de ${reais(saldo(p))} já está no seu banco?`,()=>{p.pag=q;if(q==="s"&&["novo","conversa","orcamento"].includes(p.etapa))p.etapa="sinal";at();aviso(q==="s"?"Sinal confirmado! Data garantida 🎉":"Pedido quitado 💚")})});
-    $("#copiar").onclick=()=>{navigator.clipboard?.writeText(mensagem(p)).then(()=>aviso("Copiada. Cole no WhatsApp 💬"),()=>aviso("Não deu para copiar"))};
+    $("#copiar").onclick=()=>copiar(mensagem(p),"Copiada. Cole no WhatsApp 💬");
     $("#apagar").onclick=()=>confirmar(`Apagar o pedido de ${p.nome}? Não dá para desfazer.`,()=>{S.pedidos=S.pedidos.filter(x=>x.id!==p.id);salvar();ir("pedidos")},"Apagar");
   }};
 };
@@ -211,10 +242,10 @@ V.form=id=>{
   const q=n=>(f.itens.find(x=>x[0]===n)||[0,0])[1];
   return {titulo:p?"Editar pedido":"Novo pedido",html:`<div class="card"><label for="nome">Nome do cliente</label><input id="nome" value="${esc(f.nome)}" autocomplete="off">
   <label for="zapc">WhatsApp (com DDD)</label><input id="zapc" inputmode="tel" value="${esc(f.zap)}"></div>
-  <div class="card"><h2>O que a pessoa quer</h2>${PRATOS.map(([n,d,pr],i)=>`<div class="step"><div class="n">${esc(n)}<small>${pr?reais(pr)+" (referência)":d}</small></div><div class="qty"><button data-m="${i}">−</button><b id="q${i}">${q(n)}</b><button data-p="${i}">+</button></div></div>`).join("")}
+  <div class="card"><h2>O que a pessoa quer</h2>${PRATOS.map(([n,d,pr],i)=>`<div class="step"><div class="n">${esc(n)}<small>${pr?reais(pr)+" (referência)":d}</small></div><div class="qty"><button type="button" data-m="${i}" aria-label="Menos ${esc(n)}">−</button><b id="q${i}" aria-live="polite">${q(n)}</b><button type="button" data-p="${i}" aria-label="Mais ${esc(n)}">+</button></div></div>`).join("")}
   <label for="extra">Bacalhau ou extra (R$)</label><input id="extra" inputmode="numeric" value="${f.extra||""}"></div>
   <div class="card"><h2>Entrega</h2><label for="data">Dia (1º a 22/12)</label><input id="data" type="date" min="${minData()}" max="2026-12-22" value="${f.data}">
-  <label>Período</label><div class="seg" id="per">${["Almoço","Tarde","Noite"].map(x=>`<button class="${f.periodo===x?"on":""}">${x}</button>`).join("")}</div>
+  <label>Período</label><div class="seg" id="per">${["Almoço","Tarde","Noite"].map(x=>`<button type="button" class="${f.periodo===x?"on":""}">${x}</button>`).join("")}</div>
   <label for="bairro">Bairro</label><input id="bairro" value="${esc(f.bairro)}"><label for="taxa">Taxa de entrega (R$)</label><input id="taxa" inputmode="numeric" value="${f.taxa||""}"></div>
   <div class="card"><label for="obs" style="margin-top:0">Observações</label><textarea id="obs" placeholder="Ex.: sem pimenta">${esc(f.obs)}</textarea>
   <label for="et">Etapa</label><select id="et">${ETAPAS.map(e=>`<option value="${e[0]}" ${f.etapa===e[0]?"selected":""}>${e[1]} ${e[2]}</option>`).join("")}</select>
@@ -270,7 +301,7 @@ V.cardapio=()=>{
   return {titulo:"Cardápio",html:`<div class="card"><h2>🍽️ Cardápio de Natal</h2>${PRATOS.map(([n,d,p])=>`<div class="step"><div class="n">${esc(n)}<small>${esc(d)}</small></div><b>${p?reais(p):"a combinar"}</b></div>`).join("")}
   <p class="mut" style="margin-top:10px">📅 Entregas de 1º a 22/12 · encomendas até 20/12<br>💳 Sinal de 50% do valor final garante a data<br>✍️ Preços de referência: podem variar. Combine o valor final com cada cliente.</p></div>
   <h2 style="margin:6px 0 10px">Mensagens prontas</h2>${M.map(([t,m],i)=>`<div class="card"><b>${t}</b><p class="mut" style="margin-top:6px">${esc(m)}</p><a class="btn" href="${zap("",m)}">💬 Abrir no WhatsApp</a><button class="btn sec" data-c="${i}">📋 Copiar</button></div>`).join("")}`,
-  depois(){document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(M[+b.dataset.c][1]).then(()=>aviso("Copiada 💬"),()=>aviso("Não deu para copiar")))}};
+  depois(){document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>copiar(M[+b.dataset.c][1],"Copiada 💬"))}};
 };
 
 V.ajustes=()=>({titulo:"Ajustes",html:`<div class="card"><h2>Pix</h2><label for="pix">Chave Pix</label><input id="pix" autocapitalize="off" value="${esc(S.cfg.pix)}"><label for="tit">Nome do titular</label><input id="tit" value="${esc(S.cfg.titular)}"></div>
@@ -278,7 +309,9 @@ V.ajustes=()=>({titulo:"Ajustes",html:`<div class="card"><h2>Pix</h2><label for=
 <button class="btn" id="salvarc">Salvar</button><p class="mut" style="margin-top:14px">Os pedidos ficam guardados só neste celular.</p>`,
 depois(){$("#salvarc").onclick=()=>{const car=$("#car").value.trim();if(car&&!/^https:\/\/\S+$/.test(car))return aviso("O link precisa começar com https://");S.cfg={pix:$("#pix").value.trim(),titular:$("#tit").value.trim(),cartao:car};salvar();aviso("Salvo 💛");history.back()}}});
 
-function confirmar(txt,ok,rot){const m=$("#modal");m.innerHTML=`<div class="card"><div style="font-size:20px;font-weight:600">${esc(txt)}</div><p class="mut" style="margin-top:6px">Só confirme depois de ver no extrato do banco.</p><button class="btn" id="msim">${rot?esc(rot):"Sim, conferi"}</button><button class="btn sec" id="mnao">Ainda não</button></div>`;m.hidden=false;$("#msim").onclick=()=>{m.hidden=true;ok()};$("#mnao").onclick=()=>m.hidden=true}
+function fecharModal(){const m=$("#modal");m.hidden=true;m.innerHTML=""}
+function confirmar(txt,ok,rot){const m=$("#modal");m.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="mtit"><div id="mtit" style="font-size:20px;font-weight:600">${esc(txt)}</div><p class="mut" style="margin-top:6px">${rot?"Não dá para desfazer.":"Só confirme depois de ver no extrato do banco."}</p><button class="btn" id="msim">${rot?esc(rot):"Sim, conferi"}</button><button class="btn sec" id="mnao">${rot?"Cancelar":"Ainda não"}</button></div>`;m.hidden=false;$("#msim").onclick=()=>{fecharModal();ok()};$("#mnao").onclick=fecharModal;m.onclick=e=>{if(e.target===m)fecharModal()};$("#msim").focus()}
+addEventListener("keydown",e=>{if(e.key==="Escape")fecharModal()});
 
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 render();
