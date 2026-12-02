@@ -5,25 +5,31 @@
 <meta name="description" content="Encomende a sua ceia de Natal pelo WhatsApp da AD Gastronomia, por Adriana.">
 <meta property="og:title" content="Fale com a Adriana pelo WhatsApp">
 <meta property="og:description" content="Ceia de Natal por encomenda em Belém. Pedidos até 20/12, entregas de 1º a 22/12.">
-<meta property="og:image" content="https://adgastronomia.com.br/assets/previa-link.png">
+<meta property="og:image" content="https://adgastronomia.com.br/assets/previa/pedir.jpg">
 <link rel="icon" href="../assets/favicon.png">
 <style>
 *{box-sizing:border-box;margin:0}
 body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(110% 85% at 50% 35%,#6A1A2A 0,#570F1C 50%,#3A0A13 100%);color:#F4ECE0;font:17px/1.5 system-ui,-apple-system,sans-serif;text-align:center;padding:24px 16px}
 main{max-width:420px}
 img{width:120px;height:auto;margin-bottom:18px}
+figure{position:relative;margin:0 0 20px}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin:0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+figcaption{position:absolute;top:10px;right:10px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#F4ECE0;font-size:13px}
 h1{font:500 30px/1.15 Georgia,serif;letter-spacing:.06em}
 .por{font:italic 20px Georgia,serif;color:#C9A66B;margin-top:4px}
 p{margin-top:16px;color:#E2CFBB}
 a.btn{display:block;margin-top:24px;padding:16px 20px;border-radius:999px;background:#25D366;color:#0b2e16;font-weight:700;font-size:18px;text-decoration:none}
+a.site{display:block;margin-top:12px;padding:14px 20px;border-radius:999px;border:1.5px solid #C9A66B;color:#F4ECE0;font-size:17px;text-decoration:none}
+a:focus-visible{outline:3px solid #F4ECE0;outline-offset:3px}
 small{display:block;margin-top:18px;color:#C9B3A6;font-size:14px}
 </style></head><body>
 <main>
- <img src="../assets/emblema-claro-web.png" alt="">
+ <figure><img id="foto" src="../assets/previa/pedir.jpg" alt="Ceia de Natal da AD Gastronomia (imagem ilustrativa)" width="1080" height="675"><figcaption>imagem ilustrativa</figcaption></figure>
  <h1>AD GASTRONOMIA</h1>
  <div class="por">por Adriana</div>
- <p>Abrindo o WhatsApp da Adriana para a sua encomenda de Natal…</p>
- <a class="btn" id="zap" href="https://wa.me/5591991134515">Abrir o WhatsApp</a>
+ <p id="msg">Faça a sua encomenda de Natal direto com a Adriana, ou veja antes o cardápio completo com os preços.</p>
+ <a class="btn" id="zap" href="https://wa.me/5591991134515">Pedir pelo WhatsApp</a>
+ <a class="site" id="site" href="../#cardapio">Ver o cardápio no site</a>
  <small>Pedidos até 20/12 · entregas de 1º a 22/12 em Belém<br>(91) 99113-4515</small>
 </main>
 <script>
@@ -37,6 +43,9 @@ var veio=origem[de]||(pratos[pr]?"pela publicação":"pelo link");
 var txt=pratos[pr]?"Olá, Adriana! Vim "+veio+" e quero encomendar "+pratos[pr]+". Para qual data tem vaga?":"Olá, Adriana! Vim "+veio+" e quero encomendar a minha ceia de Natal.";
 var url="https://wa.me/5591991134515?text="+encodeURIComponent(txt);
 document.getElementById("zap").href=url;
-setTimeout(function(){location.replace(url)},400);
+// Sem redirecionamento automático: a pessoa escolhe entre o WhatsApp e o site.
+if(pratos[pr]){document.getElementById("msg").textContent="Encomende "+pratos[pr]+" direto com a Adriana, ou veja antes o cardápio completo com os preços.";}
+if(pratos[pr]){var ft=document.getElementById("foto");ft.src="../assets/previa/"+pr+".jpg";ft.alt=pratos[pr].replace(/^(o|a) /,"")+" (imagem ilustrativa)";}
+document.getElementById("site").href="../"+(/^ceia-|^grande-mesa$/.test(pr)?"#kits":"#cardapio");
 </script>
 </body></html>
