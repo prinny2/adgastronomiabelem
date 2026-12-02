@@ -420,7 +420,7 @@ const ESCOLHAS = [
 /* Fotos ilustrativas (IA): assets/pratos/<id>.webp (800 px) e <id>-p.webp (miniatura). Prato fora da lista aparece sem foto. */
 /* Sem foto por enquanto: caranguejo (a imagem tinha o caranguejo inteiro; o prato é a carne desfiada) e farofa (a imagem tinha bacon; a do cardápio não tem). Voltam com fotos reais. */
 const FOTOS = new Set(['bacalhau-a-gomes-de-sa','camarao-cremoso','lasanha-a-bolonhesa','lasanha-branca','file-ao-molho-madeira','arroz-a-grega','arroz-a-piamontese','arroz-branco']);
-const FOTO_KIT = {'kit-ceia-classica': 'file-ao-molho-madeira', 'kit-ceia-paraense': 'camarao-cremoso', 'kit-grande-ceia-ad': 'grande-ceia'};
+const FOTO_KIT = {'kit-ceia-de-file': 'file-ao-molho-madeira', 'kit-ceia-de-camarao': 'camarao-cremoso', 'kit-grande-mesa-ad': 'grande-ceia'};
 const fotoHTML = (arq, alt, mini) => `<figure class="${mini ? 'foto-prato' : 'kit-foto'}"><img src="assets/pratos/${arq}${mini ? '-p' : ''}.webp" alt="${esc(alt)} (imagem ilustrativa)" loading="lazy" decoding="async" width="${mini ? 360 : 1080}" height="${mini ? 360 : 675}" onerror="this.parentNode.hidden=true"><figcaption${mini ? '' : ' class="ilu"'} aria-hidden="true">imagem ilustrativa</figcaption></figure>`;
 /* "Pedir no WhatsApp": abre a conversa já com o prato, as pessoas, as escolhas e o preço. O pedido completo (vários pratos, data, bairro) continua no formulário. */
 const ZAP_ICON = (document.querySelector('#wa svg') || {outerHTML: ''}).outerHTML;

@@ -144,8 +144,8 @@ window.CARDAPIO = {
  ],
  "kits": [
   {
-   "id": "kit-ceia-classica",
-   "n": "Ceia Clássica",
+   "id": "kit-ceia-de-file",
+   "n": "Ceia de Filé",
    "pessoas": 8,
    "ate": 10,
    "s": "para 8 a 10 pessoas",
@@ -158,8 +158,8 @@ window.CARDAPIO = {
    ]
   },
   {
-   "id": "kit-ceia-paraense",
-   "n": "Ceia Paraense",
+   "id": "kit-ceia-de-camarao",
+   "n": "Ceia de Camarão",
    "pessoas": 8,
    "ate": 10,
    "s": "para 8 a 10 pessoas",
@@ -172,8 +172,8 @@ window.CARDAPIO = {
    ]
   },
   {
-   "id": "kit-grande-ceia-ad",
-   "n": "Grande Ceia AD",
+   "id": "kit-grande-mesa-ad",
+   "n": "Grande Mesa AD",
    "pessoas": 16,
    "ate": 20,
    "s": "para 16 a 20 pessoas",

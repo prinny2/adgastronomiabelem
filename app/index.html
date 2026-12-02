@@ -71,16 +71,16 @@ textarea{min-height:90px}
 <script>
 {
 const ZAP_AD="5591991134515", SITE="https://adgastronomia.com.br";
-const PRATOS=[["Ceia Clássica","8 a 10 pessoas",890],["Ceia Paraense","8 a 10 pessoas",890],["Grande Ceia AD","16 a 20 pessoas",1890],["Caranguejo com farofa","travessa, 8 a 10 pessoas",690],["Camarão cremoso com penne","travessa, 8 a 10 pessoas",850],["Filé ao molho madeira com arroz","travessa, 8 a 10 pessoas",850],["Lasanha à bolonhesa","travessa, 8 a 10 pessoas",550],["Lasanha branca","travessa, 8 a 10 pessoas",450],["Bacalhau à Gomes de Sá","valor combinado",0]];
+const PRATOS=[["Ceia de Filé","8 a 10 pessoas",890],["Ceia de Camarão","8 a 10 pessoas",890],["Grande Mesa AD","16 a 20 pessoas",1890],["Caranguejo com farofa","travessa, 8 a 10 pessoas",690],["Camarão cremoso com penne","travessa, 8 a 10 pessoas",850],["Filé ao molho madeira com arroz","travessa, 8 a 10 pessoas",850],["Lasanha à bolonhesa","travessa, 8 a 10 pessoas",550],["Lasanha branca","travessa, 8 a 10 pessoas",450],["Bacalhau à Gomes de Sá","valor combinado",0]];
 const ETAPAS=[["novo","🌱","Novo contato","Responda no WhatsApp: pergunte a data e para quantas pessoas."],["conversa","💬","Conversando","Sugira uma ceia e combine o valor final."],["orcamento","📨","Orçamento enviado","A data só fica garantida quando o sinal cair no banco. Se não responder em 1 dia, mande um lembrete gentil."],["sinal","✅","Sinal pago","Agora sim: compre os ingredientes e mande o horário na véspera."],["preparo","👩‍🍳","Em preparo","Mãos à obra! Antes de sair, confira se o saldo caiu no banco."],["saiu","🛵","Saiu para entrega","Depois da entrega, toque em Avançar."],["entregue","🎉","Entregue","Peça uma foto e um depoimento para postar. 📸"],["perdido","🍂","Perdido","Tudo bem. Se a pessoa voltar, mude a etapa."]];
 const PAG={a:["⏳","Aguardando sinal"],s:["✅","Sinal confirmado"],p:["🔔","Saldo pendente"],q:["💚","Quitado"]};
 const PERG=[
 ["p1","🍲","Mãe, quais pratos a senhora mais gosta de fazer?","Toca um botão em cada prato. Não muda nada no cardápio, é só pra eu saber 💛","pratos"],
 ["p2","🤫","Qual é o segredo do prato que a senhora mais ama fazer?","Pode ser uma frase só. Vou usar nos posts, com as suas palavras.","texto"],
-["p3","✨","Que nome a senhora daria pras ceias?","Hoje são Ceia Clássica e Ceia Paraense. Se quiser manter, tá ótimo também.","escolha",["Manter como está","Ceia do Encontro e Ceia do Aconchego","Tenho outra ideia (escrevo abaixo)"]],
+["p3","✨","Que nome a senhora daria pras ceias?","Hoje são Ceia de Filé e Ceia de Camarão. Se quiser manter, tá ótimo também.","escolha",["Manter como está","Ceia do Encontro e Ceia do Aconchego","Tenho outra ideia (escrevo abaixo)"]],
 ["p4","📸","Qual post a senhora quer ver primeiro?","","escolha",["Um prato com a receita contada pela senhora","A senhora contando a história da AD","Dica de como montar a mesa da ceia","Bastidores: compras e preparo"]],
 ["p5","🎁","Pros 10 primeiros clientes, que presentinho a senhora faria?","Um mimo caseiro, não desconto.","escolha",["Creme de cupuaçu","Doce de bacuri","Tenho outra ideia (escrevo abaixo)","Sem presente por enquanto"]],
-["p6","💰","Mãe, esses preços parecem justos pra senhora?","Caranguejo R$ 690 · Camarão R$ 850 · Filé R$ 850 · Lasanha à bolonhesa R$ 550 · Lasanha branca R$ 450 · Ceias R$ 890 · Grande Ceia AD R$ 1.890","escolha",["Sim, estão bons","Acho caro","Acho barato","Quero conversar sobre isso"]],
+["p6","💰","Mãe, esses preços parecem justos pra senhora?","Caranguejo R$ 690 · Camarão R$ 850 · Filé R$ 850 · Lasanha à bolonhesa R$ 550 · Lasanha branca R$ 450 · Ceias R$ 890 · Grande Mesa AD R$ 1.890","escolha",["Sim, estão bons","Acho caro","Acho barato","Quero conversar sobre isso"]],
 ["p7","📅","Quantas encomendas por dia a senhora consegue fazer com calma?","Assim eu nunca prometo mais do que dá.","escolha",["1","2","3","4 ou mais"]]];
 
 const $=s=>document.querySelector(s);
@@ -121,7 +121,7 @@ function mensagem(p){
   if(["sinal","preparo","saiu"].includes(p.etapa))return `Recebemos o sinal de ${reais(sinal(p))} 💛 Sua encomenda está confirmada para ${d}${per?", "+per:""}, com ${it}. O restante (${reais(saldo(p))}) fica para a entrega. Mandamos o horário exato na véspera. Obrigada pela confiança! Adriana · AD Gastronomia`;
   if(p.valorFinal>0)return `Confirmado: ${it}, para ${d}${per?" ("+p.periodo.toLowerCase()+")":""}. O valor final fica ${reais(p.valorFinal)}. Para garantir a sua data, o sinal é de 50%: ${reais(sinal(p))}. Assim que o sinal cair, a data fica reservada só para você 💛`;
   if(p.itens.length)return `Que bom! Para ${it}, para ${d}, o valor de referência fica em torno de ${reais(totalRef(p))}. Os valores podem variar conforme o pedido, então eu confirmo o valor final com você antes de qualquer pagamento 💛`;
-  return `Olá, ${primeiro(p)||""}! Que bom falar com você 😊 Para 8 a 10 pessoas temos a Ceia Clássica e a Ceia Paraense por R$ 890; para 16 a 20, a Grande Ceia AD por R$ 1.890 (valores de referência, podem variar conforme o pedido). O cardápio completo está em adgastronomia.com.br. Para qual data e quantas pessoas seria?`;
+  return `Olá, ${primeiro(p)||""}! Que bom falar com você 😊 Para 8 a 10 pessoas temos a Ceia de Filé e a Ceia de Camarão por R$ 890; para 16 a 20, a Grande Mesa AD por R$ 1.890 (valores de referência, podem variar conforme o pedido). O cardápio completo está em adgastronomia.com.br. Para qual data e quantas pessoas seria?`;
 }
 function msgPagamento(p){
   const c=S.cfg, cartao=p.forma==="cartao";
@@ -263,7 +263,7 @@ async function enviarRespostas(){
 }
 
 V.cardapio=()=>{
-  const M=[["Primeira resposta","Olá! Que bom falar com você 😊 Aqui é a Adriana, da AD Gastronomia. Para 8 a 10 pessoas temos a Ceia Clássica e a Ceia Paraense por R$ 890; para 16 a 20, a Grande Ceia AD por R$ 1.890. São valores de referência e podem variar conforme o pedido; eu confirmo o valor final com você. O cardápio completo está em adgastronomia.com.br. Para qual data e quantas pessoas seria?"],
+  const M=[["Primeira resposta","Olá! Que bom falar com você 😊 Aqui é a Adriana, da AD Gastronomia. Para 8 a 10 pessoas temos a Ceia de Filé e a Ceia de Camarão por R$ 890; para 16 a 20, a Grande Mesa AD por R$ 1.890. São valores de referência e podem variar conforme o pedido; eu confirmo o valor final com você. O cardápio completo está em adgastronomia.com.br. Para qual data e quantas pessoas seria?"],
   ["Como funciona o sinal","Depois que a gente combina o valor final, o sinal de 50% (Pix ou cartão por link) garante a sua data. O restante fica para a entrega 💛"],
   ["Lembrete gentil","Oi! Passando para saber se você conseguiu ver o orçamento da ceia 😊 As datas estão acabando rápido; se quiser garantir a sua, é só me avisar. Adriana · AD Gastronomia"],
   ["Datas e prazos","Fazemos entregas de 1º a 22/12 e as encomendas vão até 20/12. Pedido mínimo de R$ 450. Pode pedir por aqui mesmo!"]];
