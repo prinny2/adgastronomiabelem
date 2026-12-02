@@ -27,10 +27,14 @@ small{display:block;margin-top:18px;color:#C9B3A6;font-size:14px}
  <small>Pedidos até 20/12 · entregas de 1º a 22/12 em Belém<br>(91) 99113-4515</small>
 </main>
 <script>
-// Mensagem já escrita; ?de=insta / ?de=face / ?de=anuncio / ?de=qr diz de onde a pessoa veio (só aparece no texto da conversa)
-var origem={insta:"pelo Instagram",ig:"pelo Instagram",face:"pelo Facebook",fb:"pelo Facebook",anuncio:"pelo anúncio",qr:"pelo QR code",site:"pelo site"};
-var de=(new URLSearchParams(location.search).get("de")||"").toLowerCase();
-var txt="Olá, Adriana! Vim "+(origem[de]||"pelo link")+" e quero encomendar a minha ceia de Natal.";
+// Mensagem já escrita. ?de=insta|face|anuncio|qr|post diz de onde a pessoa veio; ?p=<prato> diz o que ela quer.
+// Atalhos curtos por prato (adgastronomia.com.br/ceia-de-file etc.) apontam para cá com ?p=.
+var origem={insta:"pelo Instagram",ig:"pelo Instagram",face:"pelo Facebook",fb:"pelo Facebook",anuncio:"pelo anúncio",qr:"pelo QR code",site:"pelo site",post:"pela publicação",status:"pelo Status"};
+var pratos={"ceia-de-file":"a Ceia de Filé (8 a 10 pessoas)","ceia-de-camarao":"a Ceia de Camarão (8 a 10 pessoas)","grande-mesa":"a Grande Mesa AD (16 a 20 pessoas)","caranguejo":"o Caranguejo refogado","camarao":"o Camarão cremoso","file":"o Filé ao molho madeira","bacalhau":"o Bacalhau à Gomes de Sá","lasanha-bolonhesa":"a Lasanha à bolonhesa","lasanha-branca":"a Lasanha branca"};
+var q=new URLSearchParams(location.search);
+var de=(q.get("de")||"").toLowerCase(), pr=(q.get("p")||"").toLowerCase();
+var veio=origem[de]||(pratos[pr]?"pela publicação":"pelo link");
+var txt=pratos[pr]?"Olá, Adriana! Vim "+veio+" e quero encomendar "+pratos[pr]+". Para qual data tem vaga?":"Olá, Adriana! Vim "+veio+" e quero encomendar a minha ceia de Natal.";
 var url="https://wa.me/5591991134515?text="+encodeURIComponent(txt);
 document.getElementById("zap").href=url;
 setTimeout(function(){location.replace(url)},400);
