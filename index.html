@@ -6,8 +6,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>AD Gastronomia · Ceia de Natal</title>
 <meta name="facebook-domain-verification" content="2iylkr1ado09vhkc83q73mzobxvx20" />
-<meta name="description" content="Ceia de Natal por encomenda em Belém. Pratos de alta cozinha feitos à mão e entregues prontos para servir, de 1º a 22 de dezembro, no dia que você escolher.">
-<meta property="og:title" content="AD Gastronomia · Ceia de Natal por encomenda em Belém">
+<meta name="description" content="Ceia de Natal por encomenda em Belém, por Adriana. Pratos de alta cozinha feitos à mão e entregues prontos para servir, de 1º a 22 de dezembro, no dia que você escolher.">
+<meta property="og:title" content="AD Gastronomia, por Adriana · Ceia de Natal por encomenda em Belém">
 <meta property="og:description" content="Alta cozinha para celebrar à sua mesa. Encomendas abertas até 20 de dezembro, vagas limitadas.">
 <meta property="og:image" content="https://adgastronomia.com.br/assets/previa-cardapio.jpg">
 <meta property="og:image:width" content="1200">
@@ -59,7 +59,9 @@ nav{position:sticky;top:0;z-index:20;background:var(--wine);border-bottom:1px so
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
 .brand img{width:44px}
+.brand span{display:flex;flex-direction:column;line-height:1}
 .brand b{font:500 20px "Cormorant Garamond",serif;letter-spacing:.16em;white-space:nowrap}
+.brand i{font:italic 400 15px "Cormorant Garamond",serif;color:var(--gold);margin-top:3px;letter-spacing:.02em}
 nav ul{display:flex;gap:26px;list-style:none;font-size:15px;color:#E9D9C6}
 nav ul a{text-decoration:none}
 nav ul a:hover{color:var(--gold)}
@@ -85,6 +87,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
 .menu-head p{max-width:30em}
 .card{background:var(--paper);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-10px;padding:clamp(22px,4vw,56px)}
+[hidden]{display:none!important}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .tabs button{font:400 15px Jost,sans-serif;padding:9px 16px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:40px;cursor:pointer;min-height:44px}
 .tabs button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
@@ -156,6 +159,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:center}
 .about img{width:100%;max-width:420px}
+.sobre-kicker{font:italic 400 22px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:6px}
+.fala{margin:18px 0 0;padding:4px 0 4px 18px;border-left:2px solid var(--gold)}
+.fala p{font:italic 400 clamp(20px,2.2vw,24px)/1.4 "Cormorant Garamond",serif;color:var(--wine)}
+.fala cite{display:block;margin-top:8px;font:500 14px Jost,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .promise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;margin-top:28px}
 .promise h4{font:500 21px "Cormorant Garamond",serif;color:var(--wine)}
 .promise p{font-size:15.5px;color:var(--muted)}
@@ -242,11 +249,12 @@ footer a:hover{color:var(--gold)}
 
 <nav aria-label="Principal">
  <div class="wrap">
-  <a class="brand" href="#topo"><img src="assets/emblema-claro-web.png" alt=""><b>AD GASTRONOMIA</b></a>
+  <a class="brand" href="#topo"><img src="assets/emblema-claro-web.png" alt=""><span><b>AD GASTRONOMIA</b><i>por Adriana</i></span></a>
   <ul>
    <li><a href="#cardapio">Cardápio</a></li>
    <li id="navkits"><a href="#kits">Ceias completas</a></li>
    <li><a href="#como">Como funciona</a></li>
+   <li><a href="#adriana">Quem cozinha</a></li>
    <li><a href="#duvidas">Dúvidas</a></li>
   </ul>
   <a class="btn gold" href="#encomenda">Encomendar</a>
@@ -311,12 +319,15 @@ footer a:hover{color:var(--gold)}
  </div>
 </section>
 
-<section class="band about" style="background:var(--paper)" aria-labelledby="ta">
+<section class="band about" id="adriana" style="background:var(--paper)" aria-labelledby="ta">
  <div class="wrap">
-  <img src="assets/logo-vinho-web.png" alt="Logo AD Gastronomia">
+  <img src="assets/logo-vinho-web.png" alt="Logo AD Gastronomia por Adriana">
   <div>
-   <h2 id="ta">Feito à mão, em pequena quantidade.</h2>
+   <p class="sobre-kicker">Quem cozinha</p>
+   <h2 id="ta">Feito à mão pela Adriana, em pequena quantidade.</h2>
+   <blockquote class="fala"><p>“Depois de ser professora, descobri que minha maior paixão é cozinhar. Não sou chef, mas a cozinha sempre fez parte da minha vida, desde quando meu pai ainda era vivo.”</p><cite>Adriana</cite></blockquote>
    <p class="lead muted" style="margin-top:14px">A AD Gastronomia é uma cozinha de família, aqui em Belém. Cozinhamos poucas ceias por noite, para que cada prato saia do jeito que serviríamos à nossa própria família.</p>
+   <p style="margin-top:22px"><a class="btn gold" id="zapadri" href="https://wa.me/5591991134515">Falar com a Adriana no WhatsApp</a></p>
    <div class="promise">
     <div><h4>Ingredientes escolhidos</h4><p>Bacalhau do Porto (Gadus morhua), camarão, carne de caranguejo e filé selecionados.</p></div>
     <div><h4>Agenda limitada</h4><p>Aceitamos um número fixo de encomendas por data. Quando lota, fecha.</p></div>
@@ -428,9 +439,9 @@ const ESCOLHAS = [
 ];
 /* Fotos ilustrativas (IA): assets/pratos/<id>.webp (800 px) e <id>-p.webp (miniatura). Prato fora da lista aparece sem foto. */
 /* Sem foto por enquanto: caranguejo (a imagem tinha o caranguejo inteiro; o prato é a carne desfiada) e farofa (a imagem tinha bacon; a do cardápio não tem). Voltam com fotos reais. */
-const FOTOS = new Set(['bacalhau-a-gomes-de-sa','camarao-cremoso','lasanha-a-bolonhesa','lasanha-branca','file-ao-molho-madeira','arroz-a-grega','arroz-a-piamontese','arroz-branco']);
+const FOTOS = new Set(['bacalhau-a-gomes-de-sa','caranguejo-refogado','camarao-cremoso','lasanha-a-bolonhesa','lasanha-branca','file-ao-molho-madeira','arroz-a-grega','arroz-a-piamontese','arroz-branco']);
 const FOTO_KIT = {'kit-ceia-de-file': 'file-ao-molho-madeira', 'kit-ceia-de-camarao': 'camarao-cremoso', 'kit-grande-mesa-ad': 'grande-ceia'};
-const fotoHTML = (arq, alt, mini) => `<figure class="${mini ? 'foto-prato' : 'kit-foto'}"><img src="assets/pratos/${arq}${mini ? '-p' : ''}.webp" alt="${esc(alt)} (imagem ilustrativa)" loading="lazy" decoding="async" width="${mini ? 360 : 1080}" height="${mini ? 360 : 675}" onerror="this.parentNode.hidden=true"><figcaption${mini ? '' : ' class="ilu"'} aria-hidden="true">imagem ilustrativa</figcaption></figure>`;
+const fotoHTML = (arq, alt, mini) => `<figure class="${mini ? 'foto-prato' : 'kit-foto'}"><img src="assets/pratos/${arq}${mini ? '-p' : ''}.webp" alt="${esc(alt)} (imagem ilustrativa)" loading="lazy" decoding="async" width="${mini ? 360 : 1080}" height="${mini ? 360 : 675}" onerror="this.parentNode.hidden=true"></figure>`;
 /* "Pedir no WhatsApp": abre a conversa já com o prato, as pessoas, as escolhas e o preço. O pedido completo (vários pratos, data, bairro) continua no formulário. */
 const ZAP_ICON = (document.querySelector('#wa svg') || {outerHTML: ''}).outerHTML;
 const zapLink = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
@@ -565,10 +576,11 @@ if (CFG.facebook && /^https:\/\//.test(CFG.facebook)) $('fb').href = CFG.faceboo
 $('wtxt').textContent = WHATS_TXT;
 $('wtxt').href = 'https://wa.me/' + WHATSAPP;
 $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá, AD Gastronomia! Quero saber mais sobre a ceia de Natal.');
+$('zapadri').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá, Adriana! Vi o site e quero saber mais sobre a ceia de Natal.');
 const dias = Math.max(0, Math.floor((NATAL - new Date())/86400000));
 $('falta').textContent = dias===0 ? 'é hoje' : (dias + (dias===1?' dia':' dias'));
 if (!ZAP_OK) {
- $('wa').style.display = 'none';
+ $('wa').style.display = 'none'; $('zapadri').style.display = 'none';
  $('wtxt').textContent = 'em breve'; $('wtxt').removeAttribute('href');
  $('enviar').textContent = 'Encomendas abrem em breve'; $('enviar').disabled = true;
  $('err').textContent = 'Estamos ativando o WhatsApp de encomendas. Monte sua ceia e volte em breve para enviar.';
